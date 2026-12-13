@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import type { StyleGuide } from "@/data/styleGuides";
 import { businessPromises } from "@/data/businessInfo";
 import { products } from "@/data/products";
+import { productPath } from "../data/productCategoryMap";
 
 // One collapsible topic of the buyer guide. The text stays in the page (for
 // search engines and Ctrl+F) but the page is much shorter to scroll.
@@ -168,7 +169,7 @@ export default function StyleGuideSections({ guide }: { guide: StyleGuide }) {
                 {related.map((product) => (
                   <Link
                     key={product.slug}
-                    href={`/products/${product.slug}`}
+                    href={`${productPath(product.slug)}`}
                     prefetch={false}
                     className="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-black transition hover:border-[#FF6A00] hover:text-[#FF6A00]"
                   >

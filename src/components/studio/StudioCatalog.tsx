@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import { productPath } from "../../data/productCategoryMap";
 
 export type CatalogItem = { slug: string; name: string; tagline: string; img?: string };
 export type CatalogGroup = { name: string; blurb: string; items: CatalogItem[] };
@@ -36,7 +37,7 @@ export default function StudioCatalog({ groups }: { groups: CatalogGroup[] }) {
         {group.items.map((item, i) => (
           <Link
             key={item.slug}
-            href={`/products/${item.slug}`}
+            href={`${productPath(item.slug)}`}
             className="studio-tilt group overflow-hidden rounded-[24px] border-2 border-[#16112B]/10 bg-white hover:border-[#16112B]"
             style={{ animation: `studio-pop 0.5s ${i * 40}ms both` }}
           >

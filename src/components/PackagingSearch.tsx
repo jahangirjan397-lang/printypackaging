@@ -11,6 +11,7 @@ import {
 } from "react";
 import { categories } from "../data/categories";
 import { products } from "../data/products";
+import { productPath, categoryPath } from "../data/productCategoryMap";
 
 type SearchItem = {
   name: string;
@@ -68,7 +69,7 @@ const marketItems: SearchItem[] = [
 const searchItems: SearchItem[] = [
   ...products.map((product) => ({
     name: product.name,
-    href: `/products/${product.slug}`,
+    href: `${productPath(product.slug)}`,
     type: "Product" as const,
     description: product.tagline,
     searchText: [
@@ -85,7 +86,7 @@ const searchItems: SearchItem[] = [
   })),
   ...categories.map((category) => ({
     name: category.name,
-    href: `/categories/${category.slug}`,
+    href: `${categoryPath(category.slug)}`,
     type: "Category" as const,
     description: category.tagline,
     searchText: [

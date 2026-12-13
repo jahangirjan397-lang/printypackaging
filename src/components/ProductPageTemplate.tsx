@@ -17,6 +17,8 @@ import {
   startingPriceNote,
 } from "../data/startingPrices";
 import { getStyleGuide, styleGuides } from "../data/styleGuides";
+import { categoryPath, primaryCategoryByProduct, productPath } from "../data/productCategoryMap";
+import { getCategoryBySlug } from "../data/categories";
 
 function getProductVisualLabel(product: Product) {
   const name = product.name.toLowerCase();
@@ -75,6 +77,7 @@ function getRelatedProducts(product: Product) {
 
 export default function ProductPageTemplate({ product }: { product: Product }) {
   const styleGuide = getStyleGuide(product.slug);
+  const parentCategory = getCategoryBySlug(primaryCategoryByProduct[product.slug] ?? "");
   const childStyles = styleGuides.filter((guide) => guide.parent === product.slug);
   const relatedProducts = getRelatedProducts(product);
   // Buttons on the page jump to the short quote form under the hero
@@ -111,7 +114,7 @@ export default function ProductPageTemplate({ product }: { product: Product }) {
     image: product.images?.map(
       (image) => `https://printypackaging.com${image.src}`
     ),
-    url: `https://printypackaging.com/products/${product.slug}`,
+    url: `https://printypackaging.com${productPath(product.slug)}`,
     provider: {
       "@type": "Organization",
       name: "Printy Packaging",
@@ -142,7 +145,7 @@ export default function ProductPageTemplate({ product }: { product: Product }) {
               unitText: startingPrice.unit,
             },
             description: `Estimated price only. ${price.reference} The exact quote depends on size, quantity, material and finish.`,
-            url: `https://printypackaging.com/products/${product.slug}#product-quote`,
+            url: `https://printypackaging.com${productPath(product.slug)}#product-quote`,
           },
         }
       : {}),
@@ -161,14 +164,14 @@ export default function ProductPageTemplate({ product }: { product: Product }) {
       {
         "@type": "ListItem",
         position: 2,
-        name: "Products",
-        item: "https://printypackaging.com/products",
+        name: parentCategory?.name ?? "Products",
+        item: `https://printypackaging.com${parentCategory ? categoryPath(parentCategory.slug) : "/products"}`,
       },
       {
         "@type": "ListItem",
         position: 3,
         name: product.name,
-        item: `https://printypackaging.com/products/${product.slug}`,
+        item: `https://printypackaging.com${productPath(product.slug)}`,
       },
     ],
   };
@@ -202,11 +205,11 @@ export default function ProductPageTemplate({ product }: { product: Product }) {
             </Link>
             <span>/</span>
             <Link
-              href="/products"
+              href={parentCategory ? categoryPath(parentCategory.slug) : "/products"}
               prefetch={false}
               className="hover:text-[#00C2E8]"
             >
-              Products
+              {parentCategory?.name ?? "Products"}
             </Link>
             <span>/</span>
             <span className="text-[#FF6A00]">{product.name}</span>
@@ -377,7 +380,7 @@ export default function ProductPageTemplate({ product }: { product: Product }) {
               {childStyles.map((guide) => (
                 <Link
                   key={guide.slug}
-                  href={`/products/${guide.slug}`}
+                  href={`${productPath(guide.slug)}`}
                   prefetch={false}
                   className="rounded-full border border-slate-200 bg-[#F7FAFC] px-4 py-2 text-sm font-black text-[#07111F] transition hover:border-[#FF6A00] hover:text-[#FF6A00]"
                 >
@@ -465,7 +468,7 @@ export default function ProductPageTemplate({ product }: { product: Product }) {
             {relatedProducts.map((item) => (
               <Link
                 key={item.slug}
-                href={`/products/${item.slug}`}
+                href={`${productPath(item.slug)}`}
                 prefetch={false}
                 className="group pp-card rounded-[1.5rem] bg-white p-6 shadow-md"
               >

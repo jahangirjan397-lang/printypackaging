@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { products } from "@/data/products";
+import { productPath } from "../data/productCategoryMap";
 
 type Choice = { label: string; value: string };
 
@@ -156,7 +157,7 @@ export default function BoxFinder() {
                 <p className="mx-auto mt-4 max-w-xl rounded-2xl bg-white p-4 text-sm leading-6 text-slate-600">
                   Also worth comparing:{" "}
                   <Link
-                    href={`/products/${alternative.slug}`}
+                    href={`${productPath(alternative.slug)}`}
                     className="font-black text-[#FF6A00] hover:text-[#007C91]"
                   >
                     {alternative.name}
@@ -173,7 +174,7 @@ export default function BoxFinder() {
                   Get a quote for {main.name}
                 </Link>
                 <Link
-                  href={`/products/${main.slug}`}
+                  href={`${productPath(main.slug)}`}
                   className="rounded-full border border-slate-300 px-7 py-3 text-sm font-black text-[#07111F] transition hover:border-[#FF6A00] hover:text-[#FF6A00]"
                 >
                   View {main.name}

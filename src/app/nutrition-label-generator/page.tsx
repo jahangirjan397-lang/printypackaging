@@ -138,10 +138,10 @@ export default function NutritionLabelPage() {
             <li>• Small pack? The FDA allows tabular and linear formats; ask us and we&apos;ll set it up.</li>
           </ul>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/products/labels-stickers" className="rounded-full bg-[#FF6A00] px-6 py-3 text-sm font-black text-[#07111F] hover:bg-[#007C91] hover:text-white">
+            <Link href="/retail-packaging/labels-stickers" className="rounded-full bg-[#FF6A00] px-6 py-3 text-sm font-black text-[#07111F] hover:bg-[#007C91] hover:text-white">
               Print custom labels
             </Link>
-            <Link href="/products/food-packaging" className="rounded-full border border-slate-300 px-6 py-3 text-sm font-black hover:border-[#07111F]">
+            <Link href="/food-packaging/food-packaging" className="rounded-full border border-slate-300 px-6 py-3 text-sm font-black hover:border-[#07111F]">
               Food packaging
             </Link>
           </div>

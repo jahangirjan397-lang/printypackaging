@@ -7,6 +7,7 @@ import {
   startingPriceNote,
   SHOW_PRICES,
 } from "../data/startingPrices";
+import { productPath } from "../data/productCategoryMap";
 
 const featuredProducts = products.slice(0, 8);
 
@@ -42,7 +43,7 @@ export default function FeaturedProducts() {
             return (
               <Link
                 key={item.slug}
-                href={"/products/" + item.slug}
+                href={productPath(item.slug)}
                 prefetch={false}
                 aria-label={"View details for " + item.name}
                 className="group block overflow-hidden rounded-[1.5rem] border border-slate-200 bg-white shadow-[0_14px_42px_rgba(7,17,31,0.07)] transition duration-300 hover:-translate-y-1 hover:border-cyan-200 hover:shadow-[0_24px_70px_rgba(7,17,31,0.12)]"

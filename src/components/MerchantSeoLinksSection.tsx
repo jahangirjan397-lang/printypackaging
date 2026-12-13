@@ -8,17 +8,17 @@ const merchantLinks = [
   },
   {
     title: "Custom Mailer Boxes",
-    href: "/products/mailer-boxes",
+    href: "/ecommerce-packaging/mailer-boxes",
     text: "Ecommerce-ready mailer boxes for brand shipping.",
   },
   {
     title: "Custom Rigid Boxes",
-    href: "/products/rigid-boxes",
+    href: "/luxury-packaging/rigid-boxes",
     text: "Premium rigid boxes for luxury product packaging.",
   },
   {
     title: "Food Packaging",
-    href: "/products/food-packaging",
+    href: "/food-packaging/food-packaging",
     text: "Food boxes, butter paper and wrapping solutions.",
   },
   {

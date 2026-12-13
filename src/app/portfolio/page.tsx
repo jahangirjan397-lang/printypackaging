@@ -7,6 +7,7 @@ import {
   inspirationGallery,
 } from "@/data/inspirationGallery";
 import InspirationGallery from "@/components/InspirationGallery";
+import { productPath } from "../../data/productCategoryMap";
 
 export const metadata: Metadata = {
   title: "Custom Packaging Gallery & Box Ideas",
@@ -178,7 +179,7 @@ export default function PortfolioPage() {
                   key={item.title}
                   className="overflow-hidden rounded-[1.75rem] border border-slate-200 bg-white shadow-[0_14px_38px_rgba(7,17,31,0.07)]"
                 >
-                  <Link href={`/products/${item.slug}`} className="group block">
+                  <Link href={`${productPath(item.slug)}`} className="group block">
                     <div className="relative aspect-[4/3] overflow-hidden bg-[#EDE5DC]">
                       <Image
                         src={cover.src}
@@ -217,7 +218,7 @@ export default function PortfolioPage() {
                       </div>
                     )}
                     <Link
-                      href={`/products/${item.slug}`}
+                      href={`${productPath(item.slug)}`}
                       className="mt-5 inline-flex font-black text-[#FF6A00] hover:text-[#007C91]"
                     >
                       Explore {product.name} <span aria-hidden="true" className="ml-2">→</span>

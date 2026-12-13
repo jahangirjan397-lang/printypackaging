@@ -4,6 +4,7 @@ import Link from "next/link";
 import Header from "../../components/Header";
 import { categories } from "../../data/categories";
 import { products } from "../../data/products";
+import { categoryPath } from "../../data/productCategoryMap";
 
 const siteUrl = "https://printypackaging.com";
 const brandName = "Printy Packaging";
@@ -96,7 +97,7 @@ export default function CategoriesPage() {
       "@type": "ListItem",
       position: index + 1,
       name: category.name,
-      url: `${siteUrl}/categories/${category.slug}`,
+      url: `${siteUrl}${categoryPath(category.slug)}`,
     })),
   };
 
@@ -205,7 +206,7 @@ export default function CategoriesPage() {
               {categories.map((category, index) => (
                 <Link
                   key={category.slug}
-                  href={`/categories/${category.slug}`}
+                  href={`${categoryPath(category.slug)}`}
                   prefetch={false}
                   className="pp-card group rounded-[2rem] bg-white p-7 shadow-md"
                 >

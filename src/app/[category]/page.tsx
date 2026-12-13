@@ -1,32 +1,40 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Header from "../../../components/Header";
-import CategoryPageTemplate from "../../../components/CategoryPageTemplate";
-import { categories, getCategoryBySlug } from "../../../data/categories";
-import { products } from "../../../data/products";
+import Header from "../../components/Header";
+import CategoryPageTemplate from "../../components/CategoryPageTemplate";
+import { categories, getCategoryBySlug } from "../../data/categories";
+import { products } from "../../data/products";
 import { metaDescription, metaTitle } from "@/lib/seo";
+import { categoryPath, categorySlugs, primaryCategoryByProduct } from "../../data/productCategoryMap";
 
 const siteUrl = "https://printypackaging.com";
 const brandName = "Printy Packaging";
 
 type PageProps = {
   params: Promise<{
-    slug: string;
+    category: string;
   }>;
 };
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
+  // the header and popup decide page type from productCategoryMap; keep both lists in step
+  const listed = categories.map((category) => category.slug).sort().join(",");
+  if (listed !== [...categorySlugs].sort().join(",")) {
+    throw new Error("categorySlugs in productCategoryMap.ts does not match categories.ts");
+  }
+  const unknown = Object.values(primaryCategoryByProduct).filter((slug) => !categorySlugs.includes(slug));
+  if (unknown.length) throw new Error("Unknown category in productCategoryMap.ts: " + unknown.join(", "));
   return categories.map((category) => ({
-    slug: category.slug,
+    category: category.slug,
   }));
 }
 
 export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
-  const { slug } = await params;
+  const { category: slug } = await params;
   const category = getCategoryBySlug(slug);
 
   if (!category) {
@@ -39,7 +47,7 @@ export async function generateMetadata({
     };
   }
 
-  const categoryUrl = `${siteUrl}/categories/${category.slug}`;
+  const categoryUrl = `${siteUrl}${categoryPath(category.slug)}`;
   const title = metaTitle(
     `${category.name}: Box Styles & Ideas | ${brandName}`,
     `${category.name} | ${brandName}`
@@ -86,14 +94,14 @@ export async function generateMetadata({
 }
 
 export default async function CategoryPage({ params }: PageProps) {
-  const { slug } = await params;
+  const { category: slug } = await params;
   const category = getCategoryBySlug(slug);
 
   if (!category) {
     notFound();
   }
 
-  const categoryUrl = `${siteUrl}/categories/${category.slug}`;
+  const categoryUrl = `${siteUrl}${categoryPath(category.slug)}`;
 
   const breadcrumbJsonLd = {
     "@context": "https://schema.org",

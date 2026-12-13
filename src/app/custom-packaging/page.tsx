@@ -11,14 +11,14 @@ export const metadata = {
 };
 
 const solutions = [
-  { title: "Rigid Boxes", href: "/products/rigid-boxes", text: "Premium structure for gifts, cosmetics, perfume, jewelry and luxury presentation." },
-  { title: "Mailer Boxes", href: "/products/mailer-boxes", text: "Corrugated ecommerce and subscription packaging with branded print and finishes." },
-  { title: "Folding Cartons", href: "/products/folding-cartons", text: "Retail-ready paperboard cartons for lightweight products and shelf presentation." },
-  { title: "Food Packaging", href: "/products/food-packaging", text: "Food-focused packaging formats with material and print guidance for your application." },
-  { title: "Butter Paper", href: "/products/butter-paper", text: "Printed food wrap and butter paper options for restaurants, cafes and bakery use." },
-  { title: "Paper Bags", href: "/products/paper-bags", text: "Custom branded paper bags for retail, takeaway and product presentation." },
-  { title: "Labels & Stickers", href: "/products/labels-stickers", text: "Custom labels and stickers for branding, product information and packaging details." },
-  { title: "Luxury Packaging", href: "/products/luxury-packaging", text: "Premium packaging concepts using rigid structures, specialty papers and high-end finishes." },
+  { title: "Rigid Boxes", href: "/luxury-packaging/rigid-boxes", text: "Premium structure for gifts, cosmetics, perfume, jewelry and luxury presentation." },
+  { title: "Mailer Boxes", href: "/ecommerce-packaging/mailer-boxes", text: "Corrugated ecommerce and subscription packaging with branded print and finishes." },
+  { title: "Folding Cartons", href: "/retail-packaging/folding-cartons", text: "Retail-ready paperboard cartons for lightweight products and shelf presentation." },
+  { title: "Food Packaging", href: "/food-packaging/food-packaging", text: "Food-focused packaging formats with material and print guidance for your application." },
+  { title: "Butter Paper", href: "/food-packaging/butter-paper", text: "Printed food wrap and butter paper options for restaurants, cafes and bakery use." },
+  { title: "Paper Bags", href: "/retail-packaging/paper-bags", text: "Custom branded paper bags for retail, takeaway and product presentation." },
+  { title: "Labels & Stickers", href: "/retail-packaging/labels-stickers", text: "Custom labels and stickers for branding, product information and packaging details." },
+  { title: "Luxury Packaging", href: "/luxury-packaging/luxury-packaging", text: "Premium packaging concepts using rigid structures, specialty papers and high-end finishes." },
 ];
 
 const buyerSteps = [

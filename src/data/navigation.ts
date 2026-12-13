@@ -1,3 +1,4 @@
+import { productPath, categoryPath } from "./productCategoryMap";
 // Header menus. `icon` is a NavIcon name (usually the product slug).
 
 export type NavItem = {
@@ -20,13 +21,13 @@ export type NavMenu = {
 
 const product = (name: string, slug: string): NavItem => ({
   name,
-  href: `/products/${slug}`,
+  href: `${productPath(slug)}`,
   icon: slug,
 });
 
 const industry = (name: string, slug: string): NavItem => ({
   name,
-  href: `/categories/${slug}`,
+  href: `${categoryPath(slug)}`,
   icon: slug,
 });
 
@@ -91,9 +92,9 @@ export const navMenus: NavMenu[] = [
       product("Kraft Mailer Boxes", "kraft-mailer-boxes"),
       product("White Mailer Boxes", "white-mailer-boxes"),
       product("Black Mailer Boxes", "black-mailer-boxes"),
-      { name: "Corrugated Boxes", href: "/products/shipping-boxes", icon: "shipping-boxes" },
-      { name: "Rigid Board Boxes", href: "/products/rigid-boxes", icon: "rigid-boxes" },
-      { name: "Paperboard Cartons", href: "/products/folding-cartons", icon: "folding-cartons" },
+      { name: "Corrugated Boxes", href: "/ecommerce-packaging/shipping-boxes", icon: "shipping-boxes" },
+      { name: "Rigid Board Boxes", href: "/luxury-packaging/rigid-boxes", icon: "rigid-boxes" },
+      { name: "Paperboard Cartons", href: "/retail-packaging/folding-cartons", icon: "folding-cartons" },
     ],
     extra: {
       name: "Not sure which board? Read the materials guide",
@@ -114,7 +115,7 @@ export const navMenus: NavMenu[] = [
       product("Hang Tags", "hang-tags"),
       product("Butter Paper", "butter-paper"),
       product("Paper Bags", "paper-bags"),
-      { name: "Packaging Sleeves", href: "/products/sleeve-boxes", icon: "sleeve-boxes" },
+      { name: "Packaging Sleeves", href: "/retail-packaging/sleeve-boxes", icon: "sleeve-boxes" },
       // Business stationery
       product("Business Cards", "business-cards"),
       product("Letterheads", "letterheads"),

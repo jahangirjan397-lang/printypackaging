@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import Header from "@/components/Header";
+import { isCategoryOrProductPath } from "@/data/productCategoryMap";
 
 const pagesWithOwnHeader = [
   "/",
@@ -22,7 +23,7 @@ export default function HeaderGate() {
     return pathname.startsWith(`${path}/`);
   });
 
-  if (pageAlreadyHasHeader) {
+  if (pageAlreadyHasHeader || isCategoryOrProductPath(pathname)) {
     return null;
   }
 

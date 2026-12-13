@@ -6,6 +6,7 @@ import Reveal from "@/components/stories/Reveal";
 import StoryVideo from "@/components/stories/StoryVideo";
 import ProductQuickQuote from "@/components/ProductQuickQuote";
 import { getClientStories, getClientStory, youtubeId } from "@/data/clientStories";
+import { productPath } from "../../../data/productCategoryMap";
 
 const siteUrl = "https://printypackaging.com";
 
@@ -135,7 +136,7 @@ export default async function ClientStoryPage({ params }: Props) {
             <p className="text-sm font-black uppercase tracking-[0.25em]">What we made</p>
             <p className="mt-4 text-lg font-bold leading-8">{s.solution}</p>
             {s.productSlug && (
-              <Link href={`/products/${s.productSlug}`} className="mt-6 inline-block text-sm font-black underline decoration-2 underline-offset-4">
+              <Link href={`${productPath(s.productSlug)}`} className="mt-6 inline-block text-sm font-black underline decoration-2 underline-offset-4">
                 See {s.product} →
               </Link>
             )}

@@ -5,6 +5,7 @@ import Header from "../../components/Header";
 import { categories as packagingCategories } from "../../data/categories";
 import type { Product } from "../../data/products";
 import { products } from "../../data/products";
+import { productPath, categoryPath } from "../../data/productCategoryMap";
 
 const siteUrl = "https://printypackaging.com";
 const brandName = "Printy Packaging";
@@ -149,7 +150,7 @@ export default function ProductsPage() {
       "@type": "ListItem",
       position: index + 1,
       name: product.name,
-      url: `${siteUrl}/products/${product.slug}`,
+      url: `${siteUrl}${productPath(product.slug)}`,
     })),
   };
 
@@ -317,7 +318,7 @@ export default function ProductsPage() {
               {packagingCategories.map((category) => (
                 <Link
                   key={category.slug}
-                  href={`/categories/${category.slug}`}
+                  href={`${categoryPath(category.slug)}`}
                   prefetch={false}
                   className="shrink-0 rounded-full border border-slate-200 bg-[#F7FAFC] px-5 py-3 text-sm font-black text-[#07111F] transition hover:border-[#00C2E8] hover:bg-[#00C2E8] hover:text-white"
                 >
@@ -451,7 +452,7 @@ function ProductCard({ product, index }: { product: Product; index: number }) {
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-[1.7rem] border border-slate-200 bg-white shadow-[0_14px_40px_rgba(7,17,31,0.08)] transition hover:-translate-y-1 hover:border-cyan-200 hover:shadow-[0_24px_65px_rgba(7,17,31,0.14)]">
       <Link
-        href={`/products/${product.slug}`}
+        href={`${productPath(product.slug)}`}
         prefetch={false}
         aria-label={`View ${product.name}`}
       >
@@ -465,7 +466,7 @@ function ProductCard({ product, index }: { product: Product; index: number }) {
 
         <h2 className="mt-3 text-xl font-black text-[#07111F]">
           <Link
-            href={`/products/${product.slug}`}
+            href={`${productPath(product.slug)}`}
             prefetch={false}
             className="transition hover:text-[#007C91]"
           >
@@ -488,7 +489,7 @@ function ProductCard({ product, index }: { product: Product; index: number }) {
 
         <div className="mt-auto flex flex-wrap gap-3 pt-5">
           <Link
-            href={`/products/${product.slug}`}
+            href={`${productPath(product.slug)}`}
             prefetch={false}
             className="inline-flex rounded-full bg-[#07111F] px-5 py-3 text-sm font-black text-white transition hover:bg-[#007C91]"
           >

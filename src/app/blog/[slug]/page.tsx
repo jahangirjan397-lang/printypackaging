@@ -13,6 +13,7 @@ import { products } from "@/data/products";
 import type { BlogPost } from "@/data/blogs";
 import ShareButtons from "@/components/ShareButtons";
 import ProductQuickQuote from "@/components/ProductQuickQuote";
+import { productPath } from "../../../data/productCategoryMap";
 
 const siteUrl = "https://printypackaging.com";
 const organizationId = `${siteUrl}#organization`;
@@ -440,7 +441,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                   {linkedProducts.map((product) => (
                     <Link
                       key={product.slug}
-                      href={`/products/${product.slug}`}
+                      href={`${productPath(product.slug)}`}
                       className="group flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-3 transition hover:-translate-y-0.5 hover:border-[#FF6A00]"
                     >
                       {product.images?.[0] && (

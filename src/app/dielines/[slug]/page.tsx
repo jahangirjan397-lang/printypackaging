@@ -8,6 +8,7 @@ import { dielineImage, dielines, genLink, getCategoryName, getDielineBySlug } fr
 import DielineVisual from "@/components/DielineVisual";
 import { getProductBySlug } from "@/data/products";
 import { metaDescription, metaTitle } from "@/lib/seo";
+import { productPath } from "../../../data/productCategoryMap";
 
 const siteUrl = "https://printypackaging.com";
 
@@ -120,7 +121,7 @@ export default async function DielinePage({ params }: PageProps) {
             <p className="mt-2 leading-7 text-slate-700">{d.tip}</p>
             {product && (
               <p className="mt-4">
-                <Link href={`/products/${product.slug}`} className="font-black text-[#007C91] hover:text-[#FF6A00]">See printed {product.name.toLowerCase()} →</Link>
+                <Link href={`${productPath(product.slug)}`} className="font-black text-[#007C91] hover:text-[#FF6A00]">See printed {product.name.toLowerCase()} →</Link>
               </p>
             )}
           </div>

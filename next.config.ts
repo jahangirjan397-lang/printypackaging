@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { categorySlugs, primaryCategoryByProduct } from "./src/data/productCategoryMap";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
@@ -28,8 +29,8 @@ const nextConfig: NextConfig = {
       // old or mistyped URLs Google found (Search Console 404 report, 2026-10-18)
       { source: "/box", destination: "/products", permanent: true },
       { source: "/box-sizes/:slug", destination: "/box-sizes?size=:slug", permanent: true },
-      { source: "/sheet", destination: "/products/butter-paper", permanent: true },
-      { source: "/categories/corrugated-packaging", destination: "/categories/ecommerce-packaging", permanent: true },
+      { source: "/sheet", destination: "/food-packaging/butter-paper", permanent: true },
+      { source: "/categories/corrugated-packaging", destination: "/ecommerce-packaging", permanent: true },
       {
         source: "/shop/:path*",
         destination: "/products",
@@ -72,7 +73,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/packaging/:slug",
-        destination: "/products/:slug",
+        destination: "/products/:slug", // then moved on by the rules below
         permanent: true,
       },
       {
@@ -80,6 +81,20 @@ const nextConfig: NextConfig = {
         destination: "/markets/:market",
         permanent: true,
       },
+      // SEO URL structure (owner 2026-12-13): /categories/<c> -> /<c>, /products/<p> -> /<c>/<p>
+      ...categorySlugs.map((slug) => ({
+        source: `/categories/${slug}`,
+        destination: `/${slug}`,
+        permanent: true,
+      })),
+      ...Object.entries(primaryCategoryByProduct).map(([product, category]) => ({
+        source: `/products/${product}`,
+        destination: `/${category}/${product}`,
+        permanent: true,
+      })),
+      // anything else under the old folders goes to the list pages, never a 404
+      { source: "/categories/:path+", destination: "/categories", permanent: true },
+      { source: "/products/:path+", destination: "/products", permanent: true },
     ];
   },
 

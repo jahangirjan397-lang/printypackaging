@@ -4,29 +4,40 @@ import { notFound } from "next/navigation";
 import Header from "../../../components/Header";
 import ProductPageTemplate from "../../../components/ProductPageTemplate";
 import { getProductBySlug, products } from "../../../data/products";
+import { primaryCategoryByProduct, productPath } from "../../../data/productCategoryMap";
 
 const siteUrl = "https://printypackaging.com";
 const brandName = "Printy Packaging";
 
 type PageProps = {
   params: Promise<{
-    slug: string;
+    category: string;
+    product: string;
   }>;
 };
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return products.map((product) => ({
-    slug: product.slug,
-  }));
+  return products
+    .filter((product) => primaryCategoryByProduct[product.slug])
+    .map((product) => ({
+      category: primaryCategoryByProduct[product.slug],
+      product: product.slug,
+    }));
+}
+
+// the product exists and this is its one category address
+function findProduct(category: string, slug: string) {
+  const product = getProductBySlug(slug);
+  return product && primaryCategoryByProduct[slug] === category ? product : undefined;
 }
 
 export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
-  const { slug } = await params;
-  const product = getProductBySlug(slug);
+  const { category, product: slug } = await params;
+  const product = findProduct(category, slug);
 
   if (!product) {
     return {
@@ -38,7 +49,7 @@ export async function generateMetadata({
     };
   }
 
-  const productUrl = `${siteUrl}/products/${product.slug}`;
+  const productUrl = `${siteUrl}${productPath(product.slug)}`;
   // Buyer-intent title (e.g. "Custom Kraft Mailer Boxes with Logo"), kept under 60 characters
   const title = metaTitle(
     `Custom ${product.name} with Logo | ${brandName}`,
@@ -89,8 +100,8 @@ export async function generateMetadata({
 }
 
 export default async function ProductPage({ params }: PageProps) {
-  const { slug } = await params;
-  const product = getProductBySlug(slug);
+  const { category, product: slug } = await params;
+  const product = findProduct(category, slug);
 
   if (!product) {
     notFound();

@@ -5,12 +5,12 @@ import { isDraftPolicy } from "@/data/policyStatus";
 import { officeAddress, officeAddressLine, reviewsProfileUrl, salesPhone } from "@/data/businessInfo";
 
 const productLinks = [
-  { label: "Rigid Boxes", href: "/products/rigid-boxes" },
-  { label: "Mailer Boxes", href: "/products/mailer-boxes" },
-  { label: "Folding Cartons", href: "/products/folding-cartons" },
-  { label: "Food Packaging", href: "/products/food-packaging" },
-  { label: "Butter Paper", href: "/products/butter-paper" },
-  { label: "Labels & Stickers", href: "/products/labels-stickers" },
+  { label: "Rigid Boxes", href: "/luxury-packaging/rigid-boxes" },
+  { label: "Mailer Boxes", href: "/ecommerce-packaging/mailer-boxes" },
+  { label: "Folding Cartons", href: "/retail-packaging/folding-cartons" },
+  { label: "Food Packaging", href: "/food-packaging/food-packaging" },
+  { label: "Butter Paper", href: "/food-packaging/butter-paper" },
+  { label: "Labels & Stickers", href: "/retail-packaging/labels-stickers" },
 ];
 
 const companyLinks = [

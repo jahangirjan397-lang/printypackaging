@@ -7,6 +7,7 @@ import { markets } from "@/data/markets";
 import { isDraftPolicy } from "@/data/policyStatus";
 import { dielines } from "@/data/dielines";
 import { getClientStories } from "@/data/clientStories";
+import { productPath, categoryPath } from "../data/productCategoryMap";
 
 const siteUrl = "https://printypackaging.com";
 
@@ -116,13 +117,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   const productRoutes: MetadataRoute.Sitemap = products.map((product) => ({
-    url: `${siteUrl}/products/${product.slug}`,
+    url: `${siteUrl}${productPath(product.slug)}`,
     changeFrequency: "weekly",
     priority: 0.86,
   }));
 
   const categoryRoutes: MetadataRoute.Sitemap = categories.map((category) => ({
-    url: `${siteUrl}/categories/${category.slug}`,
+    url: `${siteUrl}${categoryPath(category.slug)}`,
     changeFrequency: "weekly",
     priority: 0.82,
   }));

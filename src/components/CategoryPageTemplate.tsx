@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { Category } from "../data/categories";
 import { products } from "../data/products";
 import BuyerTrustSection from "./BuyerTrustSection";
+import { productPath, categoryPath } from "../data/productCategoryMap";
 
 const guideLinks = [
   {
@@ -90,7 +91,7 @@ export default function CategoryPageTemplate({
     "@type": "CollectionPage",
     name: `${category.name} | Printy Packaging`,
     description: category.description,
-    url: `https://printypackaging.com/categories/${category.slug}`,
+    url: `https://printypackaging.com${categoryPath(category.slug)}`,
     keywords: category.keywords.join(", "),
     isPartOf: {
       "@type": "WebSite",
@@ -103,7 +104,7 @@ export default function CategoryPageTemplate({
         "@type": "ListItem",
         position: index + 1,
         name: product.name,
-        url: `https://printypackaging.com/products/${product.slug}`,
+        url: `https://printypackaging.com${productPath(product.slug)}`,
       })),
     },
   };
@@ -128,7 +129,7 @@ export default function CategoryPageTemplate({
         "@type": "ListItem",
         position: 3,
         name: category.name,
-        item: `https://printypackaging.com/categories/${category.slug}`,
+        item: `https://printypackaging.com${categoryPath(category.slug)}`,
       },
     ],
   };
@@ -291,7 +292,7 @@ export default function CategoryPageTemplate({
                 key={product.slug}
                 className="group overflow-hidden rounded-[1.7rem] bg-white shadow-md transition hover:-translate-y-1 hover:shadow-xl"
               >
-                <Link href={`/products/${product.slug}`} prefetch={false}>
+                <Link href={`${productPath(product.slug)}`} prefetch={false}>
                   <div className="relative aspect-[4/3] overflow-hidden bg-[#EDE5DC]">
                     {(industryImages?.cards[product.slug] ?? product.images?.[0]) ? (
                       <Image
@@ -314,7 +315,7 @@ export default function CategoryPageTemplate({
 
                   <h3 className="mt-3 text-2xl font-black text-[#07111F]">
                     <Link
-                      href={`/products/${product.slug}`}
+                      href={`${productPath(product.slug)}`}
                       prefetch={false}
                       className="transition hover:text-[#007C91]"
                     >
@@ -338,7 +339,7 @@ export default function CategoryPageTemplate({
 
                   <div className="mt-5 flex flex-wrap gap-3">
                     <Link
-                      href={`/products/${product.slug}`}
+                      href={`${productPath(product.slug)}`}
                       prefetch={false}
                       className="rounded-full bg-[#07111F] px-5 py-3 text-sm font-black text-white transition hover:bg-[#007C91]"
                     >
@@ -573,7 +574,7 @@ export default function CategoryPageTemplate({
             {otherProducts.map((product) => (
               <Link
                 key={product.slug}
-                href={`/products/${product.slug}`}
+                href={`${productPath(product.slug)}`}
                 prefetch={false}
                 className="pp-card rounded-[1.5rem] border border-white/10 bg-white/[0.05] p-6"
               >

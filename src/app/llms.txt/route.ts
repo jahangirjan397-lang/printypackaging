@@ -2,6 +2,7 @@ import { products } from "@/data/products";
 import { blogPosts } from "@/data/blogs";
 import { businessPromises, teamEmails } from "@/data/businessInfo";
 import { formatStartingPrice, getStartingPrice } from "@/data/startingPrices";
+import { productPath } from "../../data/productCategoryMap";
 
 // /llms.txt: a plain-text summary of Printy Packaging for AI assistants
 // (ChatGPT, Claude, Perplexity, Gemini) so they can describe the business,
@@ -17,7 +18,7 @@ function productLine(slug: string, name: string, tagline: string) {
   const price = p
     ? ` Estimated from ${p.amount}${p.per} ${p.basis} for a standard size (${p.ladder.map((s) => `${s.label} ${s.amount}`).join(", ")}; rough guide, exact price quoted per order).`
     : "";
-  return `- [Custom ${name}](${siteUrl}/products/${slug}): ${tagline}.${price}`;
+  return `- [Custom ${name}](${siteUrl}${productPath(slug)}): ${tagline}.${price}`;
 }
 
 export function GET() {

@@ -6,6 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { sendGAEvent } from "@next/third-parties/google";
 import { isLiveHostname, readAnalyticsConsent } from "@/lib/analyticsConsent";
 import { readLeadSource } from "@/lib/leadSource";
+import { isProductPath } from "@/data/productCategoryMap";
 
 // Exit popup (owner 2026-11-18): a desktop visitor who is about to leave
 // without asking anything gets one short offer: "send your size, get the exact
@@ -84,7 +85,7 @@ export default function ExitIntentPopup() {
 
       // On a product page, start with that product.
       const h1 = document.querySelector("h1")?.textContent?.trim() || "";
-      setProduct(pathname.startsWith("/products/") && h1 ? h1.slice(0, 80) : "");
+      setProduct(isProductPath(pathname) && h1 ? h1.slice(0, 80) : "");
       local?.setItem(SHOWN_KEY, String(Date.now()));
       setOpen(true);
       if (isLiveHostname(window.location.hostname) && readAnalyticsConsent() === "granted") {

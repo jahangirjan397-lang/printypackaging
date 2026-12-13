@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import type { InspirationImage } from "@/data/inspirationGallery";
+import { productPath } from "../data/productCategoryMap";
 
 type Group = {
   key: string;
@@ -156,7 +157,7 @@ export default function InspirationGallery({ groups }: { groups: Group[] }) {
               </div>
               <div className="flex shrink-0 flex-wrap gap-2">
                 <Link
-                  href={`/products/${current.product}`}
+                  href={`${productPath(current.product)}`}
                   className="rounded-full border border-slate-300 px-5 py-2.5 text-sm font-black text-[#07111F] hover:border-[#FF6A00] hover:text-[#FF6A00]"
                 >
                   View {current.productName}

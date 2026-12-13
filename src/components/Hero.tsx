@@ -27,7 +27,7 @@ const heroSlides = [
     description:
       "Luxury rigid boxes with custom inserts, print and premium finishing.",
     image: "/images/home/home-hero-luxury-v3.webp",
-    href: "/products/rigid-boxes",
+    href: "/luxury-packaging/rigid-boxes",
   },
   {
     eyebrow: "Mailer Boxes",
@@ -35,7 +35,7 @@ const heroSlides = [
     description:
       "Protective branded mailers designed for shipping, subscriptions and retail delivery.",
     image: "/images/products/mailer-boxes/mailer-boxes-lifestyle.webp",
-    href: "/products/mailer-boxes",
+    href: "/ecommerce-packaging/mailer-boxes",
   },
   {
     eyebrow: "Food Packaging",
@@ -43,7 +43,7 @@ const heroSlides = [
     description:
       "Bags, boxes, cups, trays and wraps printed as one coordinated food packaging set.",
     image: "/images/home/home-hero-food-v5-brand.webp",
-    href: "/products/food-packaging",
+    href: "/food-packaging/food-packaging",
   },
   {
     eyebrow: "Butter Paper",
@@ -51,7 +51,7 @@ const heroSlides = [
     description:
       "Custom printed butter paper for bakeries, cafes, restaurants and takeaway brands.",
     image: "/images/products/butter-paper/butter-paper-hero-brand.webp",
-    href: "/products/butter-paper",
+    href: "/food-packaging/butter-paper",
   },
   {
     eyebrow: "Paper Bags",
@@ -59,7 +59,7 @@ const heroSlides = [
     description:
       "Kraft, white and coloured paper bags with printed logos and rope or twisted handles.",
     image: "/images/products/paper-bags/paper-bags-hero-brand.webp",
-    href: "/products/paper-bags",
+    href: "/retail-packaging/paper-bags",
   },
   {
     eyebrow: "Folding Cartons",
@@ -67,7 +67,7 @@ const heroSlides = [
     description:
       "Lightweight paperboard cartons with custom print, finishes and dieline support.",
     image: "/images/products/folding-cartons/folding-cartons-hero-v4-brand.webp",
-    href: "/products/folding-cartons",
+    href: "/retail-packaging/folding-cartons",
   },
   {
     eyebrow: "Cosmetic Boxes",
@@ -75,7 +75,7 @@ const heroSlides = [
     description:
       "Cartons and presentation boxes for skincare, makeup and beauty brands.",
     image: "/images/products/cosmetic-boxes/cosmetic-boxes-hero-v3-brand.webp",
-    href: "/products/cosmetic-boxes",
+    href: "/cosmetic-packaging/cosmetic-boxes",
   },
   {
     eyebrow: "Bakery Boxes",
@@ -83,7 +83,7 @@ const heroSlides = [
     description:
       "Branded bakery boxes for cakes, cupcakes, cookies and desserts.",
     image: "/images/products/bakery-boxes/bakery-boxes-hero-v4.webp",
-    href: "/products/bakery-boxes",
+    href: "/bakery-packaging/bakery-boxes",
   },
   {
     eyebrow: "Burger Boxes",
@@ -91,7 +91,7 @@ const heroSlides = [
     description:
       "Printed burger boxes for restaurants, food trucks and delivery brands.",
     image: "/images/products/burger-boxes/burger-boxes-hero-brand-v2.webp",
-    href: "/products/burger-boxes",
+    href: "/food-packaging/burger-boxes",
   },
   {
     eyebrow: "Display Boxes",
@@ -99,7 +99,7 @@ const heroSlides = [
     description:
       "Branded display boxes for retail counters, promotions and product launches.",
     image: "/images/products/display-boxes/display-boxes-hero-v4-brand.webp",
-    href: "/products/display-boxes",
+    href: "/retail-packaging/display-boxes",
   },
 ];
 

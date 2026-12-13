@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { products } from "../data/products";
+import { productPath } from "../data/productCategoryMap";
 
 type HubProduct = {
   name: string;
@@ -84,7 +85,7 @@ function LinkBox({ title, items }: { title: string; items: HubProduct[] }) {
         {items.map((item) => (
           <Link
             key={item.slug}
-            href={`/products/${item.slug}`}
+            href={`${productPath(item.slug)}`}
             prefetch={false}
             className="group rounded-2xl border border-white/10 bg-white/[0.06] p-4 transition hover:border-[#00C2E8]/40 hover:bg-[#00C2E8] hover:text-[#07111F]"
           >
