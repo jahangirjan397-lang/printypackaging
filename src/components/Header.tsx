@@ -5,7 +5,7 @@ import { useState } from "react";
 import BrandLogo from "@/components/BrandLogo";
 import PackagingSearch from "@/components/PackagingSearch";
 import NavIcon from "@/components/NavIcon";
-import { businessPromises, salesPhone } from "@/data/businessInfo";
+import { salesPhone } from "@/data/businessInfo";
 import { navMenus, type NavMenu } from "@/data/navigation";
 
 const simpleLinks = [
@@ -33,9 +33,9 @@ export default function Header() {
               {/* Buyer benefits read better than a product list */}
               <ul className="hidden items-center gap-5 text-slate-100 md:flex">
                 {[
-                  businessPromises.designSupport,
-                  `Low MOQ from ${businessPromises.minimumOrder}`,
-                  `Quote reply ${businessPromises.quoteResponse.replace(" (business hours)", "")}`,
+                  "Free design help and dieline",
+                  "No minimum order",
+                  "Price in 10–15 minutes",
                 ].map((item) => (
                   <li key={item} className="flex items-center gap-1.5">
                     <span aria-hidden="true" className="text-[#FF6A00]">✓</span>
@@ -122,7 +122,7 @@ export default function Header() {
               prefetch={false}
               className="hidden rounded-full bg-[#FF6A00] px-6 py-3 text-sm font-black text-[#07111F] shadow-lg shadow-orange-500/25 transition hover:-translate-y-1 hover:bg-[#007C91] hover:text-white sm:inline-flex"
             >
-              Get Quote
+              Get a Quote
             </Link>
 
             <button

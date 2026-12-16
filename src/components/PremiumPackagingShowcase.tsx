@@ -3,34 +3,34 @@ import Link from "next/link";
 
 const confidenceVisuals = [
   {
-    eyebrow: "Quality & Consistency",
-    title: "Production-ready presentation",
+    eyebrow: "Free Proof",
+    title: "A Real Proof Before Printing",
     description:
-      "See how coordinated boxes, bags and labels can work together as one professional packaging family.",
+      "We send you a flat dieline and a 3D mock-up with your artwork on the actual box. Check the size, the colours and where your logo sits. If something's off, we fix it. Proofs are free, every time.",
     image: "/images/home/home-trust-production-v3.webp",
-    alt: "Printy Packaging boxes, bags and labels arranged for production review",
-    href: "/why-printy-packaging",
-    linkText: "Why Choose Printy",
+    alt: "Printy Packaging boxes, bags and labels arranged for proof review",
+    href: "/design-services",
+    linkText: "How our proofing works",
   },
   {
-    eyebrow: "Material Guidance",
-    title: "Material and finish options",
+    eyebrow: "Materials Guide",
+    title: "Materials and Finishes, Without the Jargon",
     description:
-      "Compare board, kraft, corrugated stock, foil, embossing and specialty finish directions clearly.",
+      "Kraft or white board? Matte or gloss? Is soft-touch worth it? Our materials guide shows you what each option looks like and which products it suits best.",
     image: "/images/home/home-materials-finishes-v3.webp",
     alt: "Packaging materials and finishing samples by Printy Packaging",
     href: "/packaging-materials",
-    linkText: "Explore Materials",
+    linkText: "Compare materials",
   },
   {
     eyebrow: "Sample Kit",
-    title: "Feel it before a big run",
+    title: "Order a Sample First",
     description:
-      "Check board, print and finish samples in your hands before you commit to a large order.",
+      "Sometimes you just need to hold the box. Order a plain sample in your exact size, or a printed one with your design, and check the fit before you commit to more.",
     image: "/images/home/home-sample-kit-v3.webp",
     alt: "Packaging material and print samples arranged for production review",
     href: "/sample-kit",
-    linkText: "See Sample Kit",
+    linkText: "Get a sample kit",
   },
 ];
 
@@ -39,18 +39,15 @@ export default function PremiumPackagingShowcase() {
     <section className="bg-white px-4 py-14 sm:px-6 md:py-16 lg:px-8">
       <div className="mx-auto max-w-7xl 2xl:max-w-[1520px]">
         <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
-          <div className="max-w-3xl">
-            <p className="text-xs font-black uppercase tracking-[0.26em] text-[#D95500] md:text-sm">
-              Packaging Quality Preview
-            </p>
-            <h2 className="mt-4 text-3xl font-black tracking-tight text-[#07111F] sm:text-4xl lg:text-5xl">
-              See packaging quality before you order.
-            </h2>
-          </div>
+          <h2 className="max-w-3xl text-3xl font-black tracking-tight text-[#07111F] sm:text-4xl lg:text-5xl">
+            See and Feel Your Packaging Before You Order
+          </h2>
 
           <p className="max-w-xl text-sm leading-7 text-slate-600 md:text-right md:text-base">
-            Clear production, material and sample visuals help buyers make faster
-            packaging decisions with fewer surprises.
+            Buying packaging online from a company you&apos;ve never used is a
+            leap of faith. We&apos;d rather you didn&apos;t have to take it, so
+            here&apos;s how you can check our quality packaging boxes before
+            paying for a full run.
           </p>
         </div>
 

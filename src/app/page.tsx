@@ -12,18 +12,21 @@ import { paymentMethodsVerified } from "@/data/businessInfo";
 import QuoteSection from "../components/QuoteSection";
 import BoxFinder from "../components/BoxFinder";
 import CustomerReviewsSection from "../components/CustomerReviewsSection";
+import WhoMakesSection from "../components/WhoMakesSection";
+import HomeSeoGuide from "../components/HomeSeoGuide";
+import FAQ from "../components/FAQ";
 
 export const metadata: Metadata = {
   title: { absolute: "Custom Packaging Boxes with Logo | Printy Packaging" },
   description:
-    "Custom printed boxes, rigid boxes, mailer boxes, food packaging, butter paper and labels for USA, UK, Europe and UAE brands. Get a free packaging quote.",
+    "Order custom printed boxes with your logo in any quantity, with no minimum order. Free dieline and proof, a price in 10–15 minutes, and delivery in 10–15 days.",
   alternates: {
     canonical: "https://printypackaging.com",
   },
   openGraph: {
-    title: "Printy Packaging | Premium Custom Boxes & Packaging",
+    title: "Custom Packaging Boxes with Logo | Printy Packaging",
     description:
-      "Premium custom boxes, rigid boxes, mailer boxes, folding cartons, food packaging, butter paper, paper bags, labels and stickers for global brands.",
+      "Order custom printed boxes with your logo in any quantity, with no minimum order. Free dieline and proof, a price in 10–15 minutes, and delivery in 10–15 days.",
     url: "https://printypackaging.com",
     type: "website",
     images: [
@@ -37,9 +40,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Printy Packaging | Premium Custom Boxes & Packaging",
+    title: "Custom Packaging Boxes with Logo | Printy Packaging",
     description:
-      "Custom boxes, rigid boxes, food packaging, butter paper, paper bags, labels and stickers for USA, UK, Europe and worldwide buyers.",
+      "Order custom printed boxes with your logo in any quantity, with no minimum order. Free dieline and proof, a price in 10–15 minutes, and delivery in 10–15 days.",
     images: ["https://printypackaging.com/images/products/mailer-boxes/mailer-boxes-hero-brand.webp"],
   },
 };
@@ -56,7 +59,10 @@ export default function Home() {
       <PremiumPackagingShowcase />
       <OrderProcessSection />
       <IndustryBuyerSection />
+      <WhoMakesSection />
       <CustomerReviewsSection />
+      <HomeSeoGuide />
+      <FAQ />
       <QuoteSection />
       {paymentMethodsVerified && <PaymentMethodsSection />}
     </>

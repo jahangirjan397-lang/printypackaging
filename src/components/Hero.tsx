@@ -5,43 +5,36 @@ import Link from "next/link";
 import type { TouchEvent } from "react";
 import { useEffect, useRef, useState } from "react";
 import DrawnArrow from "@/components/DrawnArrow";
-import { businessPromises } from "@/data/businessInfo";
 
-// Headline numbers under the hero text (values live in data/businessInfo.ts)
+// Headline numbers under the hero text
 const heroStats = [
-  {
-    value: businessPromises.minimumOrder.replace(/\s*boxes?$/i, ""),
-    label: "Minimum order",
-  },
-  {
-    value: businessPromises.productionTime.replace(/\s*business\s*/i, " "),
-    label: "Standard turnaround",
-  },
-  { value: "Free", label: "Dieline & digital proof" },
+  { value: "No MOQ", label: "Order what you need, nothing more" },
+  { value: "10–15 days", label: "From your approval to your door" },
+  { value: "Free", label: "Dieline and digital proof on every order" },
 ];
 
 const heroSlides = [
   {
     eyebrow: "Rigid Boxes",
-    title: "Premium presentation for high-value products.",
+    title: "Rigid Boxes for Products Worth Showing Off",
     description:
-      "Luxury rigid boxes with custom inserts, print and premium finishing.",
+      "A heavy lid, a clean lift, your logo in gold foil. Rigid boxes give jewelry, perfume and gift sets the feel of a high-end store, even if you're only ordering a few dozen.",
     image: "/images/home/home-hero-luxury-v3.webp",
     href: "/luxury-packaging/rigid-boxes",
   },
   {
     eyebrow: "Mailer Boxes",
-    title: "A cleaner unboxing experience for ecommerce brands.",
+    title: "Custom Mailer Boxes Built for the Courier",
     description:
-      "Protective branded mailers designed for shipping, subscriptions and retail delivery.",
+      "Corrugated, self-locking and printed inside and out. They take the knocks of shipping and still look good when your customer cuts the tape.",
     image: "/images/products/mailer-boxes/mailer-boxes-lifestyle.webp",
     href: "/ecommerce-packaging/mailer-boxes",
   },
   {
     eyebrow: "Food Packaging",
-    title: "One brand look across every takeaway item.",
+    title: "Food Packaging with Your Name on It",
     description:
-      "Bags, boxes, cups, trays and wraps printed as one coordinated food packaging set.",
+      "Bakery boxes, burger boxes and butter paper in food-grade stock. Ready in 10–15 days, so your new menu doesn't wait on the printer.",
     image: "/images/home/home-hero-food-v5-brand.webp",
     href: "/food-packaging/food-packaging",
   },
@@ -223,7 +216,7 @@ export default function Hero() {
       <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 py-12 sm:px-5 sm:py-14 md:px-8 md:py-16 lg:grid-cols-2 lg:py-14 2xl:max-w-[1520px] 2xl:gap-16 2xl:px-10">
         <div className="max-w-3xl text-center lg:text-left">
           <p className="inline-flex rounded-full border border-[#00C2E8]/40 bg-[#00C2E8]/10 px-4 py-2 text-xs font-black text-[#9FEFFF] shadow-lg shadow-cyan-500/10 md:text-sm">
-            Premium Custom Printing & Packaging
+            No minimum order · At your door in 10–15 days
           </p>
 
           <h1 className="mt-5 text-4xl font-black leading-[1.06] tracking-tight sm:text-5xl lg:text-[3.4rem] xl:text-6xl 2xl:text-7xl">
@@ -232,18 +225,15 @@ export default function Hero() {
             Boxes with{" "}
             <br />
             <span className="bg-gradient-to-r from-[#FF6A00] to-[#00C2E8] bg-clip-text text-transparent">
-              Your Logo.
+              Your Logo
             </span>
           </h1>
 
-          <p className="mt-4 text-lg font-black text-white/90 sm:text-xl">
-            Packaging that makes brands unforgettable.
-          </p>
-
           <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-slate-300 sm:text-base md:leading-7 lg:mx-0">
-            Premium rigid boxes, folding cartons, food packaging, butter paper,
-            labels, stickers and luxury printed packaging for USA, UK, Europe,
-            UAE and worldwide brands.
+            Send us your product and your logo. We&apos;ll make the custom box to
+            fit, print it the way you want, and show you a proof before a single
+            sheet goes on the press. Need 50 boxes this month and 5,000 next
+            quarter? That&apos;s fine. There&apos;s no minimum order.
           </p>
 
           <div className="relative mt-7 flex flex-wrap justify-center gap-3 sm:gap-4 lg:mt-14 lg:justify-start">
@@ -256,14 +246,14 @@ export default function Hero() {
               href="#quote"
               className="rounded-full bg-[#FF6A00] px-6 py-3 text-sm font-black text-[#07111F] shadow-xl shadow-orange-500/25 transition hover:-translate-y-1 hover:bg-[#007C91] hover:text-white md:px-7 md:py-4"
             >
-              Request a Custom Quote
+              Get My Free Quote
             </a>
 
             <a
               href="#products"
               className="rounded-full border border-[#00C2E8]/40 bg-white/5 px-6 py-3 text-sm font-black text-white backdrop-blur transition hover:-translate-y-1 hover:bg-[#00C2E8] hover:text-[#07111F] md:px-7 md:py-4"
             >
-              Explore Products
+              Browse Box Styles
             </a>
           </div>
 
@@ -280,6 +270,11 @@ export default function Hero() {
               </div>
             ))}
           </dl>
+
+          <p className="mx-auto mt-4 max-w-2xl text-xs font-bold leading-5 text-slate-400 lg:mx-0">
+            Shipping included to the USA, UK and Australia. Shipping elsewhere is
+            quoted with your order.
+          </p>
         </div>
 
         <div className="relative mx-auto w-full max-w-xl lg:max-w-[600px] 2xl:max-w-none">
@@ -415,7 +410,7 @@ export default function Hero() {
                     href={activeSlide.href}
                     className="inline-flex h-8 items-center rounded-full border border-transparent bg-[#FF6A00] px-5 text-xs font-black text-[#07111F] shadow-lg transition hover:bg-[#007C91] hover:text-white"
                   >
-                    View Product
+                    View {activeSlide.eyebrow}
                   </Link>
                 ) : (
                   <span className="inline-flex h-8 items-center rounded-full border border-white/15 bg-white/10 px-5 text-xs font-black text-white">

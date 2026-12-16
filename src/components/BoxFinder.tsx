@@ -8,53 +8,53 @@ import { productPath } from "../data/productCategoryMap";
 type Choice = { label: string; value: string };
 
 const productTypes: Array<Choice & { slug: string }> = [
-  { label: "Cosmetics & skincare", value: "cosmetics", slug: "cosmetic-boxes" },
-  { label: "Food & takeaway", value: "food", slug: "food-packaging" },
-  { label: "Cakes & bakery", value: "bakery", slug: "bakery-boxes" },
-  { label: "Ecommerce shipping", value: "ecommerce", slug: "mailer-boxes" },
-  { label: "Luxury gifts", value: "gifts", slug: "rigid-boxes" },
-  { label: "Clothing & apparel", value: "apparel", slug: "apparel-boxes" },
+  { label: "Cosmetics and skincare", value: "cosmetics", slug: "cosmetic-boxes" },
+  { label: "Food and bakery", value: "food", slug: "bakery-boxes" },
+  { label: "Ecommerce orders", value: "ecommerce", slug: "mailer-boxes" },
   { label: "Candles", value: "candles", slug: "candle-boxes" },
-  { label: "Perfume", value: "perfume", slug: "perfume-boxes" },
   { label: "Jewelry", value: "jewelry", slug: "jewelry-boxes" },
-  { label: "Retail shelf products", value: "retail", slug: "folding-cartons" },
-  { label: "Supplements & pharma", value: "pharma", slug: "pharmaceutical-boxes" },
-  { label: "Labels & stickers", value: "labels", slug: "labels-stickers" },
+  { label: "Apparel", value: "apparel", slug: "apparel-boxes" },
+  { label: "Perfume", value: "perfume", slug: "perfume-boxes" },
+  { label: "Supplements", value: "supplements", slug: "pharmaceutical-boxes" },
+  { label: "Gifts and hampers", value: "gifts", slug: "gift-boxes" },
+  { label: "Subscription box", value: "subscription", slug: "subscription-boxes" },
+  { label: "Large or heavy items", value: "heavy", slug: "shipping-boxes" },
+  { label: "Labels only", value: "labels", slug: "labels-stickers" },
 ];
 
 // What matters most -> an alternative style worth comparing
 const priorities: Array<Choice & { slug: string; note: string }> = [
   {
-    label: "Premium unboxing",
+    label: "Keeping the cost down",
+    value: "cost",
+    slug: "folding-cartons",
+    note: "Folding cartons cost the least per box, especially at higher quantities.",
+  },
+  {
+    label: "A wow unboxing",
     value: "premium",
     slug: "magnetic-boxes",
     note: "Magnetic rigid boxes give the most premium opening.",
   },
   {
-    label: "Protection in shipping",
+    label: "Surviving shipping",
     value: "protection",
     slug: "mailer-boxes",
     note: "Corrugated mailers protect products in the post.",
   },
   {
-    label: "Lowest cost at volume",
-    value: "cost",
-    slug: "folding-cartons",
-    note: "Folding cartons are the most economical at higher quantities.",
-  },
-  {
-    label: "Shelf display",
-    value: "display",
-    slug: "display-boxes",
-    note: "Display boxes put your product on the counter.",
+    label: "Eco-friendly materials",
+    value: "eco",
+    slug: "kraft-boxes",
+    note: "Kraft boxes are recyclable and carry a simple logo well.",
   },
 ];
 
 const quantities: Choice[] = [
-  { label: "100 – 500", value: "100-500" },
-  { label: "500 – 2,000", value: "500-2000" },
-  { label: "2,000 – 10,000", value: "2000-10000" },
-  { label: "10,000+", value: "10000+" },
+  { label: "Under 100", value: "under-100" },
+  { label: "100–499", value: "100-499" },
+  { label: "500–4,999", value: "500-4999" },
+  { label: "5,000+", value: "5000+" },
 ];
 
 function productBySlug(slug: string) {
@@ -89,11 +89,11 @@ export default function BoxFinder() {
             Box Finder
           </p>
           <h2 className="mt-4 text-3xl font-black tracking-tight text-[#07111F] sm:text-4xl">
-            Not sure which box you need?
+            Not Sure Which Custom Box You Need?
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-slate-600">
-            Answer three quick questions and we will point you to the right
-            packaging style.
+            Answer three quick questions and we&apos;ll suggest a box style,
+            material and finish. It takes less than a minute.
           </p>
         </div>
 
@@ -128,7 +128,7 @@ export default function BoxFinder() {
 
           {step === 2 && (
             <ChoiceGrid
-              question="What matters most?"
+              question="What matters most to you?"
               choices={priorities}
               onPick={setPriority}
             />
@@ -136,7 +136,7 @@ export default function BoxFinder() {
 
           {step === 3 && (
             <ChoiceGrid
-              question="How many boxes do you need?"
+              question="Roughly how many do you need?"
               choices={quantities}
               onPick={setQuantity}
             />
@@ -148,10 +148,13 @@ export default function BoxFinder() {
                 Our recommendation
               </p>
               <h3 className="mt-3 text-3xl font-black text-[#07111F]">
-                {main.name}
+                We&apos;d go with {main.name}
               </h3>
               <p className="mx-auto mt-3 max-w-xl leading-7 text-slate-600">
-                {main.description}
+                For what you&apos;re packing, {main.name.toLowerCase()}
+                {main.materials[0] ? ` in ${main.materials[0]}` : ""} is
+                the best fit. Send us your size and we&apos;ll price it in 10–15
+                minutes.
               </p>
               {alternative && chosenPriority && (
                 <p className="mx-auto mt-4 max-w-xl rounded-2xl bg-white p-4 text-sm leading-6 text-slate-600">
@@ -171,7 +174,7 @@ export default function BoxFinder() {
                   href={`/?product=${main.slug}#quote`}
                   className="rounded-full bg-[#FF6A00] px-7 py-3 text-sm font-black text-[#07111F] shadow-lg shadow-orange-500/20 transition hover:bg-[#007C91] hover:text-white"
                 >
-                  Get a quote for {main.name}
+                  Get My Price
                 </Link>
                 <Link
                   href={`${productPath(main.slug)}`}
@@ -186,7 +189,7 @@ export default function BoxFinder() {
                 onClick={reset}
                 className="mt-5 text-sm font-bold text-slate-500 underline-offset-4 hover:text-[#07111F] hover:underline"
               >
-                Start again
+                Start Over
               </button>
             </div>
           )}

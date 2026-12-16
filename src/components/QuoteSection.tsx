@@ -14,10 +14,10 @@ import { formatSize, isFlatProduct } from "@/lib/flatProduct";
 import { businessPromises } from "@/data/businessInfo";
 import HandNote from "@/components/HandNote";
 const quoteBenefits = [
-  "Custom box style suggestion",
-  "Material and GSM guidance",
-  "Printing and finishing options",
-  "International buyer support",
+  "Free quote, dieline and digital proof",
+  "No minimum order",
+  "At your door in 10–15 days",
+  "Replies by email or WhatsApp, whichever you prefer",
 ];
 
 const countries = [
@@ -554,12 +554,14 @@ export default function QuoteSection() {
             </p>
 
             <h2 className="mt-2 text-3xl font-black leading-tight text-[#07111F]">
-              Get your custom packaging price, fast
+              Get Your Custom Box Price in 10–15 Minutes
             </h2>
 
             <p className="mt-3 text-sm leading-6 text-slate-600">
-              Tell us what you need. We reply with pricing, the right material
-              and a free dieline. No design skills needed.
+              Fill in what you know and leave the rest blank. One of our
+              packaging team will get back to you with a price, a box suggestion
+              and what you&apos;d save at higher quantities. There&apos;s no
+              obligation to order.
             </p>
 
             <ul className="mt-4 grid gap-x-4 gap-y-2 sm:grid-cols-2">
@@ -577,7 +579,7 @@ export default function QuoteSection() {
             </ul>
 
             <div className="mt-5 flex flex-wrap items-center gap-3 rounded-2xl bg-[#07111F] px-4 py-3 text-white">
-              <p className="text-sm font-bold text-slate-300">Prefer to chat?</p>
+              <p className="text-sm font-bold text-slate-300">Rather talk it through?</p>
               <a
                 href="https://wa.me/306985024723?text=Hello%20Printy%20Packaging%2C%20I%20need%20a%20custom%20packaging%20quote."
                 target="_blank"
@@ -671,7 +673,7 @@ export default function QuoteSection() {
                 <input
                   name="quantity"
                   inputMode="numeric"
-                  placeholder="e.g. 1000 (min 100)"
+                  placeholder="Any amount, e.g. 250 or 500 / 1000"
                   required
                   pattern="\s*[0-9][0-9,.\s]*(pcs|pieces|boxes)?\s*"
                   title="Enter how many pieces you need, e.g. 500"
@@ -871,10 +873,13 @@ export default function QuoteSection() {
             </button>
 
             <ul className="mt-2 flex flex-wrap justify-center gap-x-4 gap-y-1 text-[0.7rem] font-bold text-slate-500">
-              <li>✓ Reply {businessPromises.quoteResponse}</li>
-              <li>✓ MOQ from {businessPromises.minimumOrder}</li>
+              <li>✓ No minimum order</li>
               <li>✓ Free dieline</li>
+              <li>✓ Your files stay private</li>
             </ul>
+            <p className="mt-2 text-center text-xs font-bold text-slate-500">
+              We usually reply within 10–15 minutes during business hours.
+            </p>
           </form>
         </div>
       </div>

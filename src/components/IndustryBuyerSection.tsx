@@ -9,11 +9,11 @@ const industries = [
     type: "cosmetic" as const,
     title: "Cosmetic Packaging",
     href: "/cosmetic-packaging",
-    text: "Rigid boxes, folding cartons, sleeves and premium finishes for beauty and fragrance brands.",
+    text: "Cartons and rigid boxes with space for your ingredient list and finishes that catch the eye on a shelf.",
     choices: [
-      { label: "Rigid boxes", href: "/luxury-packaging/rigid-boxes" },
-      { label: "Folding cartons", href: "/retail-packaging/folding-cartons" },
-      { label: "Foil finishes", href: "/finishing-options" },
+      { label: "Lipstick boxes", href: "/cosmetic-packaging/cosmetic-boxes" },
+      { label: "Serum boxes", href: "/retail-packaging/folding-cartons" },
+      { label: "Skincare sets", href: "/luxury-packaging/rigid-boxes" },
     ],
     tone: "bg-[#E6F9FC] text-[#007C91]",
   },
@@ -21,11 +21,11 @@ const industries = [
     type: "food" as const,
     title: "Food Packaging",
     href: "/food-packaging",
-    text: "Bakery boxes, butter paper, bags and branded wraps for restaurants, bakeries and cafes.",
+    text: "Grease-resistant, food-grade boxes and wraps for bakeries, cafés and takeaway kitchens.",
     choices: [
       { label: "Bakery boxes", href: "/bakery-packaging/bakery-boxes" },
+      { label: "Burger boxes", href: "/food-packaging/burger-boxes" },
       { label: "Butter paper", href: "/food-packaging/butter-paper" },
-      { label: "Paper bags", href: "/retail-packaging/paper-bags" },
     ],
     tone: "bg-[#FFF0E4] text-[#C94F00]",
   },
@@ -33,11 +33,11 @@ const industries = [
     type: "ecommerce" as const,
     title: "Ecommerce Packaging",
     href: "/ecommerce-packaging",
-    text: "Mailer, shipping and subscription boxes designed for protection and a better unboxing experience.",
+    text: "Custom mailer boxes and shipping boxes that protect your orders on the way and make a good first impression when they arrive.",
     choices: [
       { label: "Mailer boxes", href: "/ecommerce-packaging/mailer-boxes" },
       { label: "Shipping boxes", href: "/ecommerce-packaging/shipping-boxes" },
-      { label: "Thank you cards", href: "/custom-printing/thank-you-cards" },
+      { label: "Inserts", href: "/ecommerce-packaging/subscription-boxes" },
     ],
     tone: "bg-[#07111F] text-white",
   },
@@ -45,11 +45,11 @@ const industries = [
     type: "retail" as const,
     title: "Retail Packaging",
     href: "/retail-packaging",
-    text: "Shelf-ready cartons, paper bags, labels and display packaging for physical retail products.",
+    text: "Shelf-ready cartons, counter displays and hang tab boxes that help your product get picked up in store.",
     choices: [
-      { label: "Tuck end boxes", href: "/household-packaging/tuck-end-boxes" },
-      { label: "Paper bags", href: "/retail-packaging/paper-bags" },
-      { label: "Labels", href: "/retail-packaging/labels-stickers" },
+      { label: "Display boxes", href: "/retail-packaging/display-boxes" },
+      { label: "Hang tab boxes", href: "/household-packaging/hang-tab-boxes" },
+      { label: "Window boxes", href: "/retail-packaging/window-boxes" },
     ],
     tone: "bg-[#E6F9FC] text-[#007C91]",
   },
@@ -57,11 +57,11 @@ const industries = [
     type: "gift" as const,
     title: "Gift Packaging",
     href: "/gift-packaging",
-    text: "Luxury rigid and magnetic closure boxes that make premium products feel more valuable.",
+    text: "Magnetic, drawer and two-piece rigid boxes for corporate gifts, hampers and seasonal sets.",
     choices: [
-      { label: "Rigid boxes", href: "/luxury-packaging/rigid-boxes" },
       { label: "Magnetic boxes", href: "/luxury-packaging/magnetic-boxes" },
-      { label: "Gift boxes", href: "/gift-packaging/gift-boxes" },
+      { label: "Drawer boxes", href: "/luxury-packaging/drawer-boxes" },
+      { label: "Gift sets", href: "/gift-packaging/gift-boxes" },
     ],
     tone: "bg-[#FFF0E4] text-[#C94F00]",
   },
@@ -69,7 +69,7 @@ const industries = [
     type: "apparel" as const,
     title: "Apparel Packaging",
     href: "/apparel-packaging",
-    text: "Mailer boxes, branded bags, tags, stickers and inserts for clothing and fashion businesses.",
+    text: "Branded boxes, bags and hang tags for clothing, shoes and accessories.",
     choices: [
       { label: "Apparel boxes", href: "/apparel-packaging/apparel-boxes" },
       { label: "Paper bags", href: "/retail-packaging/paper-bags" },
@@ -145,17 +145,15 @@ export default function IndustryBuyerSection() {
     <section className="bg-gradient-to-b from-slate-50 to-[#EEF7FA] px-4 py-12 sm:px-6 lg:px-8 lg:py-14">
       <div className="mx-auto max-w-7xl">
         <div className="grid gap-5 lg:grid-cols-[0.85fr_1.15fr] lg:items-end">
-          <div>
-            <span className="inline-flex rounded-full bg-[#FF6A00]/10 px-4 py-2 text-xs font-black uppercase tracking-[0.22em] text-[#C94F00]">
-              Industries we serve
-            </span>
-            <h2 className="mt-5 max-w-2xl text-3xl font-black tracking-tight text-[#07111F] sm:text-4xl lg:text-5xl">
-              The right packaging for the way you sell.
-            </h2>
-          </div>
+          <h2 className="max-w-2xl text-3xl font-black tracking-tight text-[#07111F] sm:text-4xl lg:text-5xl">
+            Custom Packaging Boxes for Your Industry
+          </h2>
           <p className="max-w-2xl text-base leading-8 text-slate-600 lg:justify-self-end">
-            From beauty shelves to food counters and ecommerce deliveries, we
-            help match box structure, material and finishing to your product.
+            A cupcake box and a serum box have very different jobs. Food
+            packaging has to be food-safe, cosmetic boxes need room for
+            ingredient lists, and ecommerce boxes take a beating in transit. We
+            plan custom box solutions around how your product is actually sold
+            and shipped.
           </p>
         </div>
 
@@ -183,7 +181,7 @@ export default function IndustryBuyerSection() {
               <div className="mt-5 flex flex-wrap gap-2">
                 {industry.choices.map((choice) => (
                   <Link
-                    key={choice.href}
+                    key={choice.label}
                     href={choice.href}
                     className="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-600 transition hover:bg-[#FFF0E4] hover:text-[#C94F00]"
                   >

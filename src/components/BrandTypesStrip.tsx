@@ -1,5 +1,3 @@
-import HandNote from "@/components/HandNote";
-
 const iconProps = {
   "aria-hidden": true,
   viewBox: "0 0 24 24",
@@ -15,7 +13,7 @@ const iconProps = {
 // once customers have given permission to show them.
 const brandTypes = [
   {
-    name: "Bakeries & Cafes",
+    name: "Bakeries and Cafés",
     icon: (
       <svg {...iconProps}>
         <path d="M4 12a8 8 0 0 1 16 0v1H4v-1Z" />
@@ -24,7 +22,7 @@ const brandTypes = [
     ),
   },
   {
-    name: "Cosmetics & Skincare",
+    name: "Cosmetics and Skincare",
     icon: (
       <svg {...iconProps}>
         <rect x="8" y="9" width="8" height="12" rx="2" />
@@ -42,7 +40,7 @@ const brandTypes = [
     ),
   },
   {
-    name: "Restaurants & Burger Brands",
+    name: "Restaurants and Burger Brands",
     icon: (
       <svg {...iconProps}>
         <path d="M4 10a8 5 0 0 1 16 0H4ZM3 14h18M5 17h14a2 2 0 0 1-2 3H7a2 2 0 0 1-2-3Z" />
@@ -50,7 +48,7 @@ const brandTypes = [
     ),
   },
   {
-    name: "Apparel & Fashion",
+    name: "Apparel and Fashion",
     icon: (
       <svg {...iconProps}>
         <path d="M9 3 4 6l2 5 2-1v11h8V10l2 1 2-5-5-3a3 3 0 0 1-6 0Z" />
@@ -93,7 +91,7 @@ const brandTypes = [
     ),
   },
   {
-    name: "Supplements & Pharma",
+    name: "Supplements",
     icon: (
       <svg {...iconProps}>
         <rect x="3" y="9" width="18" height="7" rx="3.5" transform="rotate(-35 12 12.5)" />
@@ -105,12 +103,23 @@ const brandTypes = [
 
 export default function BrandTypesStrip() {
   return (
-    <section aria-label="Brands we make packaging for" className="bg-white pt-8">
-      <div className="flex justify-center px-5">
-        <HandNote>Packaging for brands like yours</HandNote>
+    <section aria-labelledby="who-we-pack-for" className="bg-white pt-12">
+      <div className="mx-auto max-w-4xl px-5 text-center">
+        <h2
+          id="who-we-pack-for"
+          className="text-3xl font-black tracking-tight text-[#07111F] sm:text-4xl"
+        >
+          Custom Packaging for Small Businesses and Growing Brands
+        </h2>
+        <p className="mx-auto mt-4 max-w-3xl text-base leading-7 text-slate-600">
+          Some of our customers are on their first product launch. Others ship
+          thousands of orders a week. Both get the same thing from us: branded
+          boxes that fit, look right and don&apos;t come with a minimum order
+          attached.
+        </p>
       </div>
 
-      <div className="brand-marquee mt-4 overflow-hidden border-y border-[#FFD9BF] bg-[#FFF4EC] py-5">
+      <div className="brand-marquee mt-8 overflow-hidden border-y border-[#FFD9BF] bg-[#FFF4EC] py-5">
         <ul className="brand-marquee-track flex w-max items-center gap-12 pr-12">
           {/* List is repeated once so the loop has no visible seam */}
           {[...brandTypes, ...brandTypes].map((brand, index) => (

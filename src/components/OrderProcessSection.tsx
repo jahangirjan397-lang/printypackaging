@@ -3,23 +3,23 @@ import Link from "next/link";
 const steps = [
   {
     number: "01",
-    title: "Share project details",
-    text: "Send the product type, size, quantity, intended use and delivery country.",
+    title: "1. Tell Us What You Need",
+    text: "Share the product, rough box size, quantity and whether your artwork is ready. Don't know the size? Send us your product's measurements and we'll work it out.",
   },
   {
     number: "02",
-    title: "Review and recommend",
-    text: "We review the structure, material, printing, finishing and artwork requirements.",
+    title: "2. Get Your Price and Our Advice",
+    text: "In 10–15 minutes you'll have a clear quote, along with our honest take on which box style, board and finish suit your budget.",
   },
   {
     number: "03",
-    title: "Approve quote and artwork",
-    text: "Confirm pricing, specifications, dieline, proofing and production details.",
+    title: "3. Approve Your Proof",
+    text: "We send a free dieline and digital proof. Ask for changes until you're happy. Nothing moves forward until you sign off.",
   },
   {
     number: "04",
-    title: "Produce and deliver",
-    text: "Printing, finishing, die cutting, packing and dispatch move forward after approval.",
+    title: "4. Your Boxes Arrive",
+    text: "We print, check and ship your order, and it lands at your door within 10–15 days of approval. Shipping to the USA, UK and Australia is included.",
   },
 ];
 
@@ -29,15 +29,13 @@ export default function OrderProcessSection() {
       <div className="mx-auto max-w-7xl">
         <div className="grid gap-7 lg:grid-cols-[1fr_auto] lg:items-end">
           <div className="max-w-3xl">
-            <span className="inline-flex rounded-full bg-[#FF6A00]/10 px-4 py-2 text-xs font-black uppercase tracking-[0.22em] text-[#C94F00]">
-              Simple order process
-            </span>
-            <h2 className="mt-5 text-3xl font-black tracking-tight text-[#07111F] sm:text-4xl lg:text-5xl">
-              From packaging brief to delivery in four clear steps.
+            <h2 className="text-3xl font-black tracking-tight text-[#07111F] sm:text-4xl lg:text-5xl">
+              How to Get Custom Boxes Made in Four Steps
             </h2>
             <p className="mt-4 max-w-2xl text-base leading-8 text-slate-600">
-              A clear sequence keeps the structure, artwork, quotation and
-              production decisions in the right order.
+              Create custom boxes without long email chains or guessing games.
+              You&apos;ll know the price, see the proof and have a delivery date
+              before anything is printed.
             </p>
           </div>
 
@@ -46,7 +44,7 @@ export default function OrderProcessSection() {
               href="/#quote"
               className="inline-flex items-center justify-center rounded-full bg-[#FF6A00] px-6 py-3 text-sm font-black text-[#07111F] shadow-[0_16px_40px_rgba(255,106,0,0.25)] transition hover:-translate-y-0.5 hover:bg-[#E85F00]"
             >
-              Request a Custom Quote
+              Get My Free Quote
             </Link>
             <a
               href="https://wa.me/306985024723?text=Hello%20Printy%20Packaging%2C%20I%20need%20help%20with%20custom%20packaging."
@@ -89,10 +87,15 @@ export default function OrderProcessSection() {
         </div>
 
         <div className="mt-5 rounded-2xl border border-cyan-200 bg-[#EAFBFE] px-5 py-4">
-          <p className="text-sm font-bold leading-6 text-[#07111F]">
-            <span className="mr-2 text-[#007C91]">Not sure what to choose?</span>
-            Share the product, quantity and intended use so suitable materials
-            and construction can be recommended.
+          <h3 className="text-base font-black text-[#07111F]">
+            Don&apos;t Have Artwork Yet?
+          </h3>
+          <p className="mt-1 text-sm leading-6 text-slate-700">
+            That&apos;s okay. Send us your logo in whatever format you have, and
+            our designers will lay it out on the dieline for you.{" "}
+            <Link href="/design-services" className="font-black text-[#007C91] hover:text-[#FF6A00]">
+              See design services →
+            </Link>
           </p>
         </div>
       </div>
