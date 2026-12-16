@@ -37,7 +37,7 @@ const sections: PolicySection[] = [
     id: "timing",
     title: "Production and delivery time",
     paragraphs: [
-      `Production takes ${businessPromises.productionTime} after proof approval and payment. Transit time is added after production and depends on the shipping method and destination. As a guide, express courier takes about 3–7 business days and freight takes longer.`,
+      `Orders to the USA, UK and Australia arrive within ${businessPromises.productionTime} of proof approval and payment, shipping included. For other countries the shipping cost and transit time are quoted with your order, and freight takes longer than courier.`,
       "Delivery dates are estimates, not guarantees. We are not responsible for delays caused by carriers, customs inspections, weather, holidays or other events outside our control, and such delays are not grounds for cancellation, refund or discount.",
     ],
   },
@@ -97,7 +97,7 @@ export default function ShippingPolicyPage() {
       updated="September 2026"
       highlights={[
         { label: "New orders", value: "Standard shipping included" },
-        { label: "Production", value: `${businessPromises.productionTime} + transit` },
+        { label: "Delivery", value: `${businessPromises.productionTime} from approval (USA, UK, Australia)` },
         { label: "Duties & taxes", value: "Paid by customer unless DDP" },
         { label: "Transit damage", value: "Report within 48 hours" },
       ]}

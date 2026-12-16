@@ -312,7 +312,7 @@ function AfterDownload({ mode, productName, onClose }: { mode: Mode; productName
         <>
           <h3 className="text-xl font-black text-[#07111F]">✓ Your label is ready</h3>
           <p className="mt-2 text-sm leading-6 text-slate-600">
-            Want it printed? We print product labels, stickers and food boxes with your nutrition panel, from 100 pieces, shipped to the USA, UK and Europe.
+            Want it printed? We print product labels, stickers and food boxes with your nutrition panel, with no minimum order, shipped to the USA, UK and Europe.
           </p>
           {state === "ask" ? (
             <div className="mt-4 flex flex-wrap gap-3">

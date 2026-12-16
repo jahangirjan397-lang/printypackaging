@@ -1124,7 +1124,7 @@ export function dielineToSvg(dl: Dieline, title: string, opts: { preview?: boole
     opts.preview ? "" : `<g id="printy-packaging" transform="translate(${f2(m)} ${f2(h - foot - 2)})">` +
       (opts.brand ? `<image href="${opts.brand.dataUri}" x="0" y="2" width="${f2(9 * opts.brand.pw / opts.brand.ph)}" height="9"/>` : `<text x="0" y="9" font-size="6" font-weight="700" fill="${th.cut}">Printy Packaging</text>`) +
       `<text x="${f2(opts.brand ? 9 * opts.brand.pw / opts.brand.ph + 5 : 52)}" y="6.5" font-size="3.6" font-weight="700" fill="${th.cut}">Free dieline from ${SITE}</text>` +
-      `<text x="${f2(opts.brand ? 9 * opts.brand.pw / opts.brand.ph + 5 : 52)}" y="11" font-size="3" fill="${th.dim}">Custom printed boxes from 100 pcs · free design help</text></g>`,
+      `<text x="${f2(opts.brand ? 9 * opts.brand.pw / opts.brand.ph + 5 : 52)}" y="11" font-size="3" fill="${th.dim}">Custom printed boxes, no minimum order · free design help</text></g>`,
     `</svg>`,
   ];
   return parts.join("");
@@ -1203,7 +1203,7 @@ export function dielineToPdf(dl: Dieline, title: string, unit: Unit = "mm", bran
       return [
         brand ? `q ${lw.toFixed(2)} 0 0 ${lh.toFixed(2)} ${bx.toFixed(2)} ${by.toFixed(2)} cm /Im1 Do Q` : "",
         `0 0 0 1 k BT /F1 10 Tf ${tx} ${(by + lh * 0.55).toFixed(2)} Td (${brand ? "" : "Printy Packaging - "}Free dieline from ${SITE}) Tj ET`,
-        `1 0.2 0.3 0.2 k BT /F1 8 Tf ${tx} ${(by + lh * 0.12).toFixed(2)} Td (Custom printed boxes from 100 pcs - free design help) Tj ET`,
+        `1 0.2 0.3 0.2 k BT /F1 8 Tf ${tx} ${(by + lh * 0.12).toFixed(2)} Td (Custom printed boxes, no minimum order - free design help) Tj ET`,
       ];
     })(),
   ].join("\n");

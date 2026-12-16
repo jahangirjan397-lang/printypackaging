@@ -167,7 +167,7 @@ export default function ExitIntentPopup() {
           Get your exact price in 10-15 minutes
         </h2>
         <p className="mt-2 text-sm leading-6 text-slate-600">
-          Tell us what you need. We check the size and details with you, then email the exact price with shipping included. From 100 pcs, free dieline and PDF proof.
+          Tell us what you need. We check the size and details with you, then email the exact price with shipping included. No minimum order, free dieline and PDF proof.
         </p>
 
         <form onSubmit={submit} className="mt-5 space-y-3">

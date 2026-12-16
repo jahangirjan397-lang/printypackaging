@@ -4,7 +4,6 @@ import DrawnArrow from "./DrawnArrow";
 import type { Product } from "../data/products";
 import { products } from "../data/products";
 import { businessPromises } from "../data/businessInfo";
-import { printCategory } from "../data/printProducts";
 import BuyerTrustSection from "./BuyerTrustSection";
 import ProductGuideLinksSection from "./ProductGuideLinksSection";
 import ProductImageGallery from "./ProductImageGallery";
@@ -263,7 +262,7 @@ export default function ProductPageTemplate({ product }: { product: Product }) {
                     Get your exact price in 10-15 minutes
                   </p>
                   <p className="mt-1 text-sm font-bold text-slate-200">
-                    Priced for your size, quantity and finish, shipping included. Free dieline and PDF proof, from 100 pcs.
+                    Priced for your size, quantity and finish, shipping included. Free dieline and PDF proof, no minimum order.
                   </p>
                 </a>
               )}
@@ -295,15 +294,8 @@ export default function ProductPageTemplate({ product }: { product: Product }) {
 
               <dl className="mt-8 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
                 {[
-                  {
-                    label: "Minimum order",
-                    // Print items are counted in pieces, not boxes
-                    value:
-                      product.category === printCategory
-                        ? businessPromises.minimumOrder.replace(/boxes?/i, "pieces")
-                        : businessPromises.minimumOrder,
-                  },
-                  { label: "Production", value: `${businessPromises.productionTime} · rush ${businessPromises.rushTime}` },
+                  { label: "Minimum order", value: "No minimum" },
+                  { label: "Delivery", value: `${businessPromises.productionTime} from approval` },
                   { label: "Quote reply", value: businessPromises.quoteResponse },
                   { label: "Shipping", value: "Included to USA, UK & Australia" },
                 ].map((item) => (

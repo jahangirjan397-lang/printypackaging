@@ -59,7 +59,7 @@ const faqs = [
 
 // The full design + print range, linked to the product pages
 const catalogPlan = [
-  { name: "Packaging", blurb: "Boxes, bags, wraps and labels: we design them on the exact dieline and print them from 100 pieces.", slugs: ["rigid-boxes", "mailer-boxes", "folding-cartons", "magnetic-boxes", "perfume-boxes", "cosmetic-boxes", "candle-boxes", "food-packaging", "bakery-boxes", "paper-bags", "butter-paper", "labels-stickers"] },
+  { name: "Packaging", blurb: "Boxes, bags, wraps and labels: we design them on the exact dieline and print them with no minimum order.", slugs: ["rigid-boxes", "mailer-boxes", "folding-cartons", "magnetic-boxes", "perfume-boxes", "cosmetic-boxes", "candle-boxes", "food-packaging", "bakery-boxes", "paper-bags", "butter-paper", "labels-stickers"] },
   { name: "Business & stationery", blurb: "Everything with your name on it: cards, letterheads, folders and the little extras that go in the box.", slugs: ["business-cards", "letterheads", "envelopes", "presentation-folders", "note-pads", "carbonless-forms", "thank-you-cards", "bookmarks"] },
   { name: "Marketing print", blurb: "Flyers, brochures, catalogs and signs that look like your brand and get read.", slugs: ["flyers", "brochures", "catalogs-magazines", "booklets", "postcards", "posters", "banners", "door-hangers", "clings-decals"] },
   { name: "Food, retail & events", blurb: "Menus, table tents, tags, invitations and tickets for restaurants, shops and events.", slugs: ["menus", "table-tents", "paper-coasters", "hang-tags", "invitation-cards", "greeting-cards", "tickets", "calendars"] },

@@ -313,7 +313,7 @@ export const categories: Category[] = [
       "Matching hang tags, stickers and bags for one brand look",
       "Mailer boxes strong enough to ship without an outer carton",
       "Kraft and recycled board options for eco-minded shoppers",
-      "Low minimums for small fashion labels and drops",
+      "No minimum order for small fashion labels and drops",
     ],
     faqs: [
       {
@@ -364,7 +364,7 @@ export const categories: Category[] = [
       },
       {
         question: "What is the minimum order for bakery boxes?",
-        answer: "Most bakery boxes start from 100 pieces, so a small bakery can order branded boxes without storing thousands.",
+        answer: "There is no minimum order on bakery boxes, so a small bakery can order branded boxes without storing thousands.",
       },
     ],
   },
@@ -722,7 +722,7 @@ export const categories: Category[] = [
       "Inside printing for a shareable unboxing moment",
       "Thank-you cards and stickers that bring repeat orders",
       "Sizes planned to reduce dimensional shipping costs",
-      "Low minimums for new online stores",
+      "No minimum order for new online stores",
     ],
     faqs: [
       {

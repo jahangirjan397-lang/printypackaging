@@ -4,16 +4,16 @@ import { businessPromises } from "@/data/businessInfo";
 // from /admin -> Business Info so they stay the same everywhere.
 const trustItems = [
   {
-    title: "Minimum order",
-    text: `Orders start from ${businessPromises.minimumOrder} for most styles, so you can try a design with a small run before ordering in bulk.`,
+    title: "No minimum order",
+    text: "Order the number of boxes you'll actually use, so you can try a design with a small run before ordering in bulk.",
   },
   {
     title: "Proof before printing",
     text: "You see a digital proof with the dieline, artwork placement and finishes, and nothing is printed until you approve it.",
   },
   {
-    title: "Production time",
-    text: `Standard production is ${businessPromises.productionTime} after proof approval, or ${businessPromises.rushTime} on a rush order, plus shipping to your country.`,
+    title: "Delivery time",
+    text: `Your order arrives within ${businessPromises.productionTime} of proof approval. Shipping to the USA, UK and Australia is included; other countries are quoted with your order.`,
   },
   {
     title: "Material & finish advice",

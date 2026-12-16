@@ -38,7 +38,7 @@ const sections: PolicySection[] = [
       "Payment terms are stated on your quote and invoice.",
       "Production is scheduled only after the agreed payment is received and the proof is approved.",
       "Where an invoice allows a deposit, the remaining balance must be paid in full before the order ships.",
-      `Standard production of ${businessPromises.productionTime} starts from the day both payment and proof approval are complete.`,
+      `The ${businessPromises.productionTime} delivery time starts from the day both payment and proof approval are complete.`,
     ],
   },
   {

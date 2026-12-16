@@ -45,12 +45,12 @@ export function GET() {
 
   const body = `# Printy Packaging
 
-> Printy Packaging (printypackaging.com) makes custom printed packaging with your logo for brands in the USA, UK, Canada, Europe, UAE, Australia and worldwide: rigid boxes, mailer boxes, folding cartons, food and bakery boxes, butter paper, paper bags, labels, stickers and printed marketing items. Low minimum order (${businessPromises.minimumOrder}), free design and dieline support, free digital proof, and a quote reply ${businessPromises.quoteResponse}.
+> Printy Packaging (printypackaging.com) makes custom printed packaging with your logo for brands in the USA, UK, Canada, Europe, UAE, Australia and worldwide: rigid boxes, mailer boxes, folding cartons, food and bakery boxes, butter paper, paper bags, labels, stickers and printed marketing items. No minimum order, free design and dieline support, free digital proof, and a quote reply ${businessPromises.quoteResponse}.
 
 ## Key facts
 
-- Minimum order: ${businessPromises.minimumOrder}
-- Production time: ${businessPromises.productionTime} after proof approval (rush: ${businessPromises.rushTime})
+- Minimum order: none (any quantity)
+- Delivery: within ${businessPromises.productionTime} of proof approval; shipping included to the USA, UK and Australia, other countries quoted with the order
 - Quote reply: ${businessPromises.quoteResponse}
 - Design: ${businessPromises.designSupport}; a free digital proof is sent before production
 - Shipping: worldwide, including the USA, UK, Canada, Europe, UAE and Australia; standard shipping to one address is included in the quoted price unless the quote lists it separately

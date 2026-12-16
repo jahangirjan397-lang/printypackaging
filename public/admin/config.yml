@@ -248,7 +248,7 @@ collections:
         name: keyTakeaways
         widget: list
         required: false
-        hint: "3-5 chhoti lines jo blog ke shuru mein box mein dikhti hain. Har line ek seedha jawab, jaise: Minimum order 100 boxes hai. Google aur ChatGPT inhi se jawab uthate hain."
+        hint: "3-5 chhoti lines jo blog ke shuru mein box mein dikhti hain. Har line ek seedha jawab, jaise: Koi minimum order nahi hai. Google aur ChatGPT inhi se jawab uthate hain."
       - label: Sections
         name: sections
         widget: list
@@ -409,11 +409,11 @@ collections:
           - label: Minimum order
             name: minimumOrder
             widget: string
-            hint: "Jaise: 100 boxes. Har product page aur quote form par dikhta hai."
-          - label: Production time
+            hint: "Abhi: No minimum order. Kuch pages par seedha 'no minimum order' likha hai, is liye isay badalne se pehle developer se poochein."
+          - label: Delivery time (approval se door tak)
             name: productionTime
             widget: string
-            hint: "Jaise: 12–15 business days"
+            hint: "Proof approval se customer ke darwaze tak. Jaise: 10–15 days"
           - label: Rush production time
             name: rushTime
             widget: string

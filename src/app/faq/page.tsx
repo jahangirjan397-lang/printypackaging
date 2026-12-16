@@ -24,6 +24,18 @@ const faqs = [
       "Yes. Tell us about your product, product weight, usage, market and brand style. We can guide you toward mailer boxes, folding cartons, rigid boxes, display boxes, food packaging or other suitable options.",
   },
   {
+    category: "MOQ",
+    question: "Is there a minimum order for custom boxes?",
+    answer:
+      "No, there is no minimum order. You can order custom boxes in whatever quantity suits you, which makes it easy to test a new product or a seasonal design. The price per box falls as the quantity goes up.",
+  },
+  {
+    category: "Delivery",
+    question: "How long does it take to get custom boxes?",
+    answer:
+      "Your boxes arrive within 10–15 days of approving your proof. Shipping to the USA, UK and Australia is included in the price; for other countries we quote shipping with your order.",
+  },
+  {
     category: "Payment",
     question: "How can I pay for my packaging order?",
     answer:

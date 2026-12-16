@@ -58,7 +58,7 @@ export async function generateMetadata({
   const description = metaDescription(
     product.description,
     155,
-    "Free dieline & proof, low MOQ."
+    "Free dieline & proof, no minimum order."
   );
   const primaryImage = product.images?.[0];
 

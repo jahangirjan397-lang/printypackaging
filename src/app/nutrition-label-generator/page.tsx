@@ -44,7 +44,7 @@ const faqs = [
   },
   {
     q: "Can I print the label on my packaging?",
-    a: "Yes. Use the SVG for print: it is vector, so it stays sharp at any size. Printy Packaging can print it on product labels, stickers, food boxes and wrap paper, from 100 pieces.",
+    a: "Yes. Use the SVG for print: it is vector, so it stays sharp at any size. Printy Packaging can print it on product labels, stickers, food boxes and wrap paper, with no minimum order.",
   },
 ];
 

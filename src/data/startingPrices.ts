@@ -33,7 +33,7 @@ const RIGID: Tiers = [0.62, 0.6];
 const BAG: Tiers = [0.9, 0.85];
 const CAKE: Tiers = [0.8, 0.75];
 
-// Boxes are priced at our 100-piece minimum order
+// Starting prices are quoted at 100 pieces (a common first order)
 const box = (cost: number, size: string, tiers?: Tiers): StartingPrice => ({
   cost,
   quantity: 100,

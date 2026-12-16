@@ -320,8 +320,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 Need a price for your boxes?
               </p>
               <p className="mt-3 text-sm leading-6 text-slate-300">
-                Send size and quantity. Reply within 10-15 minutes, from 100
-                pcs.
+                Send size and quantity. Reply within 10-15 minutes, no minimum
+                order.
               </p>
               <a
                 href="#product-quote"

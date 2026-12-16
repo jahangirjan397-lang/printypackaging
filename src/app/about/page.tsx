@@ -23,7 +23,7 @@ const strengths = [
   },
   {
     title: "Small Runs Welcome",
-    text: `Minimum orders start at ${businessPromises.minimumOrder}, so a new brand can try a design without filling a warehouse.`,
+    text: "There is no minimum order, so a new brand can try a design without filling a warehouse.",
   },
   {
     title: "We Fix Our Mistakes",
@@ -42,7 +42,7 @@ const processSteps = [
   },
   {
     title: "Printing and finishing",
-    text: `Production takes ${businessPromises.productionTime} after approval, and we keep you updated until your order ships.`,
+    text: `Your order arrives within ${businessPromises.productionTime} of proof approval, and we keep you updated until it reaches you.`,
   },
   {
     title: "Packed and shipped to you",

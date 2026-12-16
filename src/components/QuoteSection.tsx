@@ -756,9 +756,9 @@ export default function QuoteSection() {
               </FormField>
 
               <FormField label="Turnaround">
-                <select name="turnaround" className="field-input field-compact" defaultValue={`Standard: ${businessPromises.productionTime}`}>
-                  <option value={`Standard: ${businessPromises.productionTime}`}>Standard ({businessPromises.productionTime})</option>
-                  <option value={`Rush: ${businessPromises.rushTime}`}>Rush ({businessPromises.rushTime}, higher price)</option>
+                <select name="turnaround" className="field-input field-compact" defaultValue={`Standard: ${businessPromises.productionTime} to door`}>
+                  <option value={`Standard: ${businessPromises.productionTime} to door`}>Standard ({businessPromises.productionTime} to your door)</option>
+                  <option value="Rush: faster, higher price">Rush (faster, higher price)</option>
                 </select>
               </FormField>
             </div>

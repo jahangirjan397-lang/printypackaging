@@ -174,7 +174,7 @@ export default function BlogPage() {
             </p>
             <p className="mt-3 max-w-xl leading-7 text-slate-300">
               Tell us your box, size and quantity. Reply within 10-15 minutes, from
-              just 100 pcs, with a free dieline and digital proof.
+              no minimum order, with a free dieline and digital proof.
             </p>
           </div>
           <Link

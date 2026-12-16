@@ -56,7 +56,7 @@ const sections: PolicySection[] = [
     id: "quantities",
     title: "Quantities",
     paragraphs: [
-      `Our minimum order is usually ${businessPromises.minimumOrder}; some styles differ and the quote will say. Production can run up to 5% over or under the ordered quantity. Overs are not charged. Unders within 5% are normal; if we deliver more than 5% short, we print the missing quantity.`,
+      `There is no minimum order. Production can run up to 5% over or under the ordered quantity. Overs are not charged. Unders within 5% are normal; if we deliver more than 5% short, we print the missing quantity.`,
     ],
   },
   {
@@ -73,7 +73,7 @@ const sections: PolicySection[] = [
     id: "production",
     title: "Production time",
     paragraphs: [
-      `Standard production is ${businessPromises.productionTime} after proof approval and payment, plus shipping time. Rush production in ${businessPromises.rushTime} is available on many items for an extra charge; rush orders are non-refundable and cannot be cancelled once confirmed. Production dates are estimates and are not guaranteed, but we tell the customer straight away if an order is running late.`,
+      `Standard orders to the USA, UK and Australia are delivered within ${businessPromises.productionTime} of proof approval and payment; delivery to other countries is quoted with the order. Rush production is available on many items for an extra charge; rush orders are non-refundable and cannot be cancelled once confirmed. Delivery dates are estimates and are not guaranteed, but we tell the customer straight away if an order is running late.`,
     ],
   },
   {
@@ -140,7 +140,7 @@ export default function TermsPage() {
       highlights={[
         { label: "Quote valid", value: "15 days" },
         { label: "Proof", value: "Free digital proof on every order" },
-        { label: "Production", value: `${businessPromises.productionTime} after approval` },
+        { label: "Delivery", value: `${businessPromises.productionTime} after approval` },
         { label: "Claims", value: "Within 10 days of delivery" },
       ]}
       sections={sections}
