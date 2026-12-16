@@ -1,4 +1,4 @@
-import { blogPosts } from "./blogs";
+import { blogPosts, formatBlogDate, type BlogPost } from "./blogs";
 
 // Each post's cover image is set in /admin (the "Cover image" field)
 export const blogVisuals: Record<string, { src: string; alt: string }> =
@@ -15,4 +15,17 @@ export function getBlogVisual(slug: string) {
     throw new Error(`Missing cover image for blog post "${slug}"`);
   }
   return visual;
+}
+
+// Card data for the blog lists (/blog and /blog/topic/<slug>)
+export function toBlogCards(posts: BlogPost[]) {
+  return posts.map((post) => ({
+    slug: post.slug,
+    title: post.title,
+    excerpt: post.excerpt,
+    category: post.category,
+    readTime: post.readTime,
+    date: formatBlogDate(post.publishedAt),
+    image: getBlogVisual(post.slug),
+  }));
 }

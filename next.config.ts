@@ -92,6 +92,7 @@ const nextConfig: NextConfig = {
         destination: `/${category}/${product}`,
         permanent: true,
       })),
+      { source: "/blog/topic", destination: "/blog", permanent: true },
       // anything else under the old folders goes to the list pages, never a 404
       { source: "/categories/:path+", destination: "/categories", permanent: true },
       { source: "/products/:path+", destination: "/products", permanent: true },

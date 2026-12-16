@@ -1,6 +1,3 @@
-"use client";
-
-import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -14,40 +11,52 @@ export type BlogCard = {
   image: { src: string; alt: string };
 };
 
-// Blog list with category chips; "All" shows every post
-export default function BlogGrid({ posts }: { posts: BlogCard[] }) {
-  const categories = ["All", ...new Set(posts.map((post) => post.category))];
-  const [active, setActive] = useState("All");
-  const shown = active === "All" ? posts : posts.filter((post) => post.category === active);
+type TopicLink = { slug: string; name: string; count: number };
+
+// Blog list with topic chips. The chips are real links to /blog/topic/<slug>,
+// so search engines can crawl each topic page (buttons would hide them).
+export default function BlogGrid({
+  posts,
+  topics,
+  activeTopic,
+}: {
+  posts: BlogCard[];
+  topics: TopicLink[];
+  activeTopic?: string;
+}) {
+  const total = topics.reduce((sum, topic) => sum + topic.count, 0);
+  const chip = (active: boolean) =>
+    `rounded-full border px-4 py-2 text-sm font-black transition ${
+      active
+        ? "border-[#07111F] bg-[#07111F] text-white"
+        : "border-slate-200 bg-white text-slate-700 hover:border-[#FF6A00] hover:text-[#FF6A00]"
+    }`;
 
   return (
     <div>
-      {categories.length > 2 && (
-        <div className="flex flex-wrap gap-2" role="group" aria-label="Filter guides by topic">
-          {categories.map((category) => (
-            <button
-              key={category}
-              type="button"
-              aria-pressed={active === category}
-              onClick={() => setActive(category)}
-              className={`rounded-full border px-4 py-2 text-sm font-black transition ${
-                active === category
-                  ? "border-[#07111F] bg-[#07111F] text-white"
-                  : "border-slate-200 bg-white text-slate-700 hover:border-[#FF6A00] hover:text-[#FF6A00]"
-              }`}
+      {topics.length > 1 && (
+        <nav aria-label="Blog topics" className="flex flex-wrap gap-2">
+          <Link href="/blog" className={chip(!activeTopic)} aria-current={!activeTopic ? "page" : undefined}>
+            All guides ({total})
+          </Link>
+          {topics.map((topic) => (
+            <Link
+              key={topic.slug}
+              href={`/blog/topic/${topic.slug}`}
+              className={chip(activeTopic === topic.slug)}
+              aria-current={activeTopic === topic.slug ? "page" : undefined}
             >
-              {category}
-            </button>
+              {topic.name} ({topic.count})
+            </Link>
           ))}
-        </div>
+        </nav>
       )}
 
       <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {shown.map((post) => (
-          <Link
+        {posts.map((post) => (
+          <article
             key={post.slug}
-            href={`/blog/${post.slug}`}
-            className="group flex flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-lg shadow-slate-200/60 transition hover:-translate-y-1 hover:border-[#FF6A00]"
+            className="group relative flex flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-lg shadow-slate-200/60 transition hover:-translate-y-1 hover:border-[#FF6A00]"
           >
             <div className="relative aspect-[16/10] overflow-hidden bg-[#EDE5DC]">
               <Image
@@ -65,7 +74,10 @@ export default function BlogGrid({ posts }: { posts: BlogCard[] }) {
               </p>
 
               <h2 className="mt-3 text-xl font-black leading-snug tracking-tight sm:text-2xl">
-                {post.title}
+                {/* the whole card is clickable through this one link */}
+                <Link href={`/blog/${post.slug}`} className="after:absolute after:inset-0">
+                  {post.title}
+                </Link>
               </h2>
 
               <p className="mt-3 line-clamp-3 leading-7 text-slate-600">{post.excerpt}</p>
@@ -74,10 +86,12 @@ export default function BlogGrid({ posts }: { posts: BlogCard[] }) {
                 <span>
                   {post.readTime} · {post.date}
                 </span>
-                <span className="font-black text-[#FF6A00]">Read →</span>
+                <span className="font-black text-[#FF6A00]" aria-hidden="true">
+                  Read →
+                </span>
               </div>
             </div>
-          </Link>
+          </article>
         ))}
       </div>
     </div>

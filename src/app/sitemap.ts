@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { topSeoRoutes } from "@/data/topSeoRoutes";
-import { blogPosts } from "@/data/blogs";
+import { blogPosts, getBlogTopics } from "@/data/blogs";
 import { products } from "@/data/products";
 import { categories } from "@/data/categories";
 import { markets } from "@/data/markets";
@@ -153,6 +153,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.72,
   }));
 
+  // topic pages with more than one guide (single-post topics are noindex)
+  const blogTopicRoutes: MetadataRoute.Sitemap = getBlogTopics()
+    .filter((topic) => topic.count > 1)
+    .map((topic) => ({
+      url: `${siteUrl}/blog/topic/${topic.slug}`,
+      changeFrequency: "weekly",
+      priority: 0.6,
+    }));
+
     const allRoutes: MetadataRoute.Sitemap = [
     ...staticRoutes,
     ...seoRoutes,
@@ -160,6 +169,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...categoryRoutes,
     ...marketRoutes,
     ...blogRoutes,
+    ...blogTopicRoutes,
     // Client stories: only listed once a real story (client said yes) exists
     ...(() => {
       const stories = getClientStories().filter((st) => !st.demo);

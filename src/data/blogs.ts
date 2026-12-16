@@ -138,3 +138,64 @@ export function getRelatedPosts(post: BlogPost, count = 3) {
     .slice(0, count)
     .map(({ item }) => item);
 }
+
+// Topic pages: /blog/topic/<slug>, one per post category ("Quote Guide" -> "quote-guide")
+export function blogTopicSlug(category: string) {
+  return category
+    .toLowerCase()
+    .replace(/&/g, "and")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+export type BlogTopic = { slug: string; name: string; count: number; intro: string; heading: string };
+
+// "Quote Guide" -> "Quote Guides", "Materials" -> "Materials Guides"
+function topicHeading(name: string) {
+  return /guide$/i.test(name) ? `${name}s` : `${name} Guides`;
+}
+
+// Short intro shown under each topic page heading (and used as its meta description)
+const topicIntros: Record<string, string> = {
+  "quote-guide":
+    "How custom box prices work, what to send for an exact quote and how to compare suppliers on the same specification.",
+  ecommerce:
+    "Mailer boxes, shipping sizes and unboxing ideas for online stores and subscription brands that ship every day.",
+  "food-packaging":
+    "Food-safe papers, takeaway boxes and wrapping for restaurants, bakeries and food brands, with the right material for each use.",
+  materials:
+    "Board grades, kraft and white paper, rigid board and corrugated flutes explained, so you choose the right material the first time.",
+  finishing:
+    "Foil, spot UV, embossing, lamination and other finishes: what each one costs, how it looks and when it is worth it.",
+  artwork:
+    "Dielines, bleed, colour and file checks so your artwork prints right on the first proof.",
+};
+
+export function getBlogTopics(): BlogTopic[] {
+  const counts = new Map<string, { name: string; count: number }>();
+  for (const post of blogPosts) {
+    const slug = blogTopicSlug(post.category);
+    const entry = counts.get(slug) ?? { name: post.category, count: 0 };
+    entry.count += 1;
+    counts.set(slug, entry);
+  }
+  return [...counts.entries()]
+    .map(([slug, { name, count }]) => ({
+      slug,
+      name,
+      count,
+      heading: topicHeading(name),
+      intro:
+        topicIntros[slug] ??
+        `Practical ${name.toLowerCase()} guides for custom packaging buyers, written from real orders by the Printy Packaging team.`,
+    }))
+    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+}
+
+export function getBlogTopic(slug: string) {
+  return getBlogTopics().find((topic) => topic.slug === slug);
+}
+
+export function getPostsByTopic(slug: string) {
+  return blogPosts.filter((post) => blogTopicSlug(post.category) === slug);
+}

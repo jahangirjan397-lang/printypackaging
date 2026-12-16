@@ -1,32 +1,36 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { blogPosts, formatBlogDate } from "@/data/blogs";
-import { getBlogVisual } from "@/data/blogVisuals";
+import { blogPosts, formatBlogDate, getBlogTopics } from "@/data/blogs";
+import { getBlogVisual, toBlogCards } from "@/data/blogVisuals";
 import BlogGrid from "@/components/BlogGrid";
+import BlogPackagingLinks from "@/components/BlogPackagingLinks";
 
 const siteUrl = "https://printypackaging.com";
 
 export const metadata: Metadata = {
   alternates: {
     canonical: `${siteUrl}/blog`,
+    types: { "application/rss+xml": `${siteUrl}/blog/feed.xml` },
   },
   title: "Packaging Blog: Guides for Custom Boxes",
+  openGraph: {
+    title: "Packaging Blog: Guides for Custom Boxes | Printy Packaging",
+    description:
+      "Practical guides for custom box buyers: prices, sizes, materials, finishing, artwork and dielines.",
+    url: `${siteUrl}/blog`,
+    siteName: "Printy Packaging",
+    type: "website",
+    images: blogPosts[0] ? [{ url: `${siteUrl}${blogPosts[0].coverImage}`, alt: blogPosts[0].coverAlt }] : undefined,
+  },
   description:
     "Practical guides for custom box buyers: prices, sizes, materials, finishing, artwork and dielines, mailer boxes and food packaging, from Printy Packaging.",
 };
 
 export default function BlogPage() {
   const featuredPost = blogPosts[0];
-  const otherPosts = blogPosts.slice(1).map((post) => ({
-    slug: post.slug,
-    title: post.title,
-    excerpt: post.excerpt,
-    category: post.category,
-    readTime: post.readTime,
-    date: formatBlogDate(post.publishedAt),
-    image: getBlogVisual(post.slug),
-  }));
+  const otherPosts = toBlogCards(blogPosts.slice(1));
+  const topics = getBlogTopics();
 
   const blogSchema = {
     "@context": "https://schema.org",
@@ -51,6 +55,7 @@ export default function BlogPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(blogSchema) }}
       />
+
 
       <section className="relative overflow-hidden border-b border-cyan-400/10 bg-gradient-to-br from-[#07111F] via-[#09243A] to-[#061525]">
         <div className="absolute left-0 top-0 h-80 w-80 rounded-full bg-cyan-400/10 blur-3xl" />
@@ -137,10 +142,12 @@ export default function BlogPage() {
           </Link>
 
           <div className="mt-14">
-            <BlogGrid posts={otherPosts} />
+            <BlogGrid posts={otherPosts} topics={topics} />
           </div>
         </div>
       </section>
+
+      <BlogPackagingLinks />
 
       <section className="px-6 py-16 lg:px-8">
         <div className="mx-auto flex max-w-5xl flex-col items-start gap-6 rounded-[2rem] border border-white/10 bg-white/[0.05] p-8 sm:p-10 md:flex-row md:items-center md:justify-between">
