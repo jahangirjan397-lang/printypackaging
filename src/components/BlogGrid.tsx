@@ -1,5 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
+import BlogMoreGrid from "@/components/BlogMoreGrid";
+
+// cards shown before the "Load more" button (featured post sits above them)
+const FIRST_CARDS = 6;
 
 export type BlogCard = {
   slug: string;
@@ -52,11 +56,13 @@ export default function BlogGrid({
         </nav>
       )}
 
-      <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {posts.map((post) => (
+      <BlogMoreGrid hiddenCount={Math.max(0, posts.length - FIRST_CARDS)}>
+        {posts.map((post, index) => (
           <article
             key={post.slug}
-            className="group relative flex flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-lg shadow-slate-200/60 transition hover:-translate-y-1 hover:border-[#FF6A00]"
+            className={`group/card relative flex flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-lg shadow-slate-200/60 transition hover:-translate-y-1 hover:border-[#FF6A00] ${
+              index >= FIRST_CARDS ? "group-data-[open=false]:hidden" : ""
+            }`}
           >
             <div className="relative aspect-[16/10] overflow-hidden bg-[#EDE5DC]">
               <Image
@@ -64,7 +70,7 @@ export default function BlogGrid({
                 alt={post.image.alt}
                 fill
                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                className="object-cover object-center transition duration-500 group-hover:scale-[1.03]"
+                className="object-cover object-center transition duration-500 group-hover/card:scale-[1.03]"
               />
             </div>
 
@@ -93,7 +99,7 @@ export default function BlogGrid({
             </div>
           </article>
         ))}
-      </div>
+      </BlogMoreGrid>
     </div>
   );
 }
