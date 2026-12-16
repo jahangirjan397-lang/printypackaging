@@ -61,7 +61,7 @@ export default function BlogPage() {
         <div className="absolute left-0 top-0 h-80 w-80 rounded-full bg-cyan-400/10 blur-3xl" />
         <div className="absolute right-0 top-20 h-96 w-96 rounded-full bg-orange-500/10 blur-3xl" />
 
-        <div className="relative mx-auto max-w-7xl px-6 py-16 sm:py-20 lg:px-8">
+        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-6 py-16 sm:py-20 lg:grid-cols-[1.15fr_0.85fr] lg:px-8">
           <div className="max-w-4xl">
             <div className="inline-flex rounded-full border border-cyan-400/40 bg-cyan-400/10 px-5 py-2 text-sm font-black text-cyan-200">
               Packaging Blog
@@ -94,6 +94,20 @@ export default function BlogPage() {
               >
                 Resources
               </Link>
+            </div>
+          </div>
+
+          <div className="relative hidden lg:block">
+            <div className="absolute -inset-4 rounded-[2.5rem] bg-gradient-to-br from-orange-500/25 via-transparent to-cyan-400/25 blur-2xl" />
+            <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] border border-white/10 shadow-2xl shadow-black/40">
+              <Image
+                src="/images/home/home-hero-food-v5-brand.webp"
+                alt="Printy Packaging custom printed range: paper bags, pizza box, cup carriers, food bowls, cups and wrapping paper"
+                fill
+                sizes="(max-width: 1024px) 0px, 40vw"
+                loading="eager"
+                className="object-cover object-center"
+              />
             </div>
           </div>
         </div>
