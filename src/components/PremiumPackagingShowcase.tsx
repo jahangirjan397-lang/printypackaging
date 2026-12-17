@@ -38,12 +38,12 @@ export default function PremiumPackagingShowcase() {
   return (
     <section className="bg-white px-4 py-14 sm:px-6 md:py-16 lg:px-8">
       <div className="mx-auto max-w-7xl 2xl:max-w-[1520px]">
-        <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
-          <h2 className="max-w-3xl text-3xl font-black tracking-tight text-[#07111F] sm:text-4xl lg:text-5xl">
+        <div className="mx-auto max-w-3xl text-center">
+          <h2 className="text-balance text-3xl font-black leading-tight tracking-tight text-[#07111F] sm:text-4xl lg:text-5xl">
             See and Feel Your Packaging Before You Order
           </h2>
 
-          <p className="max-w-xl text-sm leading-7 text-slate-600 md:text-right md:text-base">
+          <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-slate-600 md:text-lg md:leading-8">
             Buying packaging online from a company you&apos;ve never used is a
             leap of faith. We&apos;d rather you didn&apos;t have to take it, so
             here&apos;s how you can check our quality packaging boxes before
@@ -51,23 +51,27 @@ export default function PremiumPackagingShowcase() {
           </p>
         </div>
 
-        <div className="mt-8 grid gap-5 lg:grid-cols-3">
-          {confidenceVisuals.map((item) => (
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+          {confidenceVisuals.map((item, index) => (
             <article
               key={item.title}
-              className="group overflow-hidden rounded-[1.75rem] border border-slate-200 bg-[#FFFDF9] shadow-[0_16px_50px_rgba(7,17,31,0.08)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_25px_75px_rgba(7,17,31,0.13)]"
+              className={`group flex flex-col overflow-hidden rounded-[1.75rem] border border-slate-200 bg-[#FFFDF9] shadow-[0_16px_50px_rgba(7,17,31,0.08)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_25px_75px_rgba(7,17,31,0.13)] ${
+                index === confidenceVisuals.length - 1 ? "sm:col-span-2 lg:col-span-1" : ""
+              }`}
             >
               <Link
                 href={item.href}
                 prefetch={false}
                 aria-label={item.linkText}
-                className="relative block aspect-[4/3] overflow-hidden bg-[#FFFDF9]"
+                className={`relative block overflow-hidden bg-[#FFFDF9] ${
+                  index === confidenceVisuals.length - 1 ? "aspect-[4/3] sm:aspect-[16/7] lg:aspect-[4/3]" : "aspect-[4/3]"
+                }`}
               >
                 <Image
                   src={item.image}
                   alt={item.alt}
                   fill
-                  sizes="(max-width: 1024px) 100vw, 33vw"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   className="object-cover transition duration-500 group-hover:scale-[1.025]"
                 />
                 <span className="absolute bottom-5 left-5 rounded-full bg-white/90 px-4 py-2 text-[10px] font-black uppercase tracking-[0.18em] text-[#07111F] shadow-sm backdrop-blur">
@@ -75,8 +79,8 @@ export default function PremiumPackagingShowcase() {
                 </span>
               </Link>
 
-              <div className="p-6 sm:p-7">
-                <h3 className="text-xl font-black text-[#07111F] sm:text-2xl">
+              <div className="flex flex-1 flex-col p-6 sm:p-7">
+                <h3 className="text-xl font-black leading-snug text-[#07111F] lg:text-2xl">
                   {item.title}
                 </h3>
                 <p className="mt-3 text-sm leading-7 text-slate-600">
@@ -85,7 +89,7 @@ export default function PremiumPackagingShowcase() {
                 <Link
                   href={item.href}
                   prefetch={false}
-                  className="mt-5 inline-flex font-black text-[#D95500] transition hover:text-[#007C91]"
+                  className="mt-auto inline-flex pt-5 font-black text-[#D95500] transition hover:text-[#007C91]"
                 >
                   {item.linkText} →
                 </Link>
