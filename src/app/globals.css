@@ -256,3 +256,9 @@ body {
   .cs-blob, .cs-pulse, .cs-shine-text, .cs-bob, .cs-ring, .cs-in .cs-line { animation: none; }
   .cs-card, .cs-card-img { transition: none; }
 }
+
+/* Home buyer's guide scroll box: slim brand-orange scrollbar */
+.guide-scroll { scrollbar-width: thin; scrollbar-color: #FF6A00 #EEF2F6; }
+.guide-scroll::-webkit-scrollbar { width: 8px; }
+.guide-scroll::-webkit-scrollbar-track { background: #EEF2F6; border-radius: 999px; }
+.guide-scroll::-webkit-scrollbar-thumb { background: #FF6A00; border-radius: 999px; }

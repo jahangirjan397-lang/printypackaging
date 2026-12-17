@@ -31,7 +31,7 @@ export default function HomeSeoGuide() {
       aria-labelledby="custom-packaging-guide"
       className="bg-[#F7FAFC] px-4 py-16 sm:px-6 md:py-20 lg:px-8"
     >
-      <div className="mx-auto max-w-4xl">
+      <div className="mx-auto max-w-7xl 2xl:max-w-[1520px]">
         <p className="text-xs font-black uppercase tracking-[0.28em] text-[#FF6A00] md:text-sm">
           Buyer&apos;s guide
         </p>
