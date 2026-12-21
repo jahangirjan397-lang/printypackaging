@@ -62,6 +62,40 @@ export type Product = {
 function getProductMaterials(name: string, category: string) {
   const text = `${name} ${category}`.toLowerCase();
 
+  // Flexible packaging, cups and wrap (added 2026-12-22)
+  if (text.includes("mylar") || text.includes("pouch")) {
+    return [
+      "Metallised PET / Mylar Laminate",
+      "Kraft Paper + Barrier Film Laminate",
+      "Clear or White PET / PE Film",
+      "Matte or Gloss Outer Film",
+      "Zip Lock and Tear Notch",
+      "Clear Window and Hang Hole",
+    ];
+  }
+
+  if (text.includes("paper cup")) {
+    return [
+      "Single Wall PE-Coated Cup Board",
+      "Double Wall Cup Board",
+      "Ripple Wall Cup Board",
+      "Water-Based / PLA Coated Board",
+      "Sizes 4 oz to 16 oz",
+      "White or Kraft Board",
+    ];
+  }
+
+  if (text.includes("wrapping paper")) {
+    return [
+      "Gift Wrap Paper 60-80 GSM",
+      "Kraft Wrapping Paper",
+      "Tissue Paper 17-28 GSM",
+      "White or Coloured Base Paper",
+      "Rolls or Cut Sheets in Custom Sizes",
+      "Logo Repeat Pattern",
+    ];
+  }
+
   if (category === printCategory) {
     if (text.includes("banner") || text.includes("decal") || text.includes("cling")) {
       return [
@@ -183,6 +217,28 @@ function getProductMaterials(name: string, category: string) {
 
 function getProductFinishes(name: string, category: string) {
   const text = `${name} ${category}`.toLowerCase();
+
+  if (text.includes("mylar") || text.includes("pouch")) {
+    return [
+      "Matte / Gloss Film",
+      "Soft Touch Film",
+      "Spot Gloss",
+      "Hot Foil",
+      "Clear Window",
+      "Zip Lock, Tear Notch, Hang Hole",
+    ];
+  }
+
+  if (text.includes("paper cup") || text.includes("wrapping paper")) {
+    return [
+      "Full-Colour Print",
+      "1-2 Colour Print",
+      "Logo Repeat Pattern",
+      "Matte or Gloss Look",
+      "Kraft or White Base",
+      "Custom Sizes",
+    ];
+  }
 
   if (category === printCategory) {
     return [

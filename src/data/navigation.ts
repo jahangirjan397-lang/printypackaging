@@ -32,8 +32,7 @@ const industry = (name: string, slug: string): NavItem => ({
 });
 
 // Menu structure from the SEO team's new menu (owner 2026-12-21): boxes by
-// industry, style and material. Only boxes Printy makes (card, paperboard,
-// corrugated, rigid board): no tins, jars, mylar/poly bags, pouches or cups.
+// industry, style and material. Only packaging Printy makes; never tins.
 const productAs = (name: string, slug: string, icon: string): NavItem => ({
   name,
   href: `${productPath(slug)}`,
@@ -78,6 +77,11 @@ export const navMenus: NavMenu[] = [
       productAs("Auto Parts Boxes", "auto-parts-boxes", "shipping-boxes"),
       productAs("Stationery Boxes", "stationery-boxes", "sleeve-boxes"),
       productAs("Favor Boxes", "favor-boxes", "pillow-boxes"),
+      productAs("Paper Cups", "paper-cups", "food-packaging"),
+      productAs("Cigarette Boxes", "cigarette-boxes", "tuck-end-boxes"),
+      productAs("Vape Boxes", "vape-boxes", "display-boxes"),
+      productAs("Pre-Roll Boxes", "pre-roll-boxes", "hang-tab-boxes"),
+      productAs("Hemp Boxes", "hemp-boxes", "kraft-boxes"),
     ],
   },
   {
@@ -121,6 +125,8 @@ export const navMenus: NavMenu[] = [
       { name: "Corrugated Boxes", href: "/ecommerce-packaging/shipping-boxes", icon: "shipping-boxes" },
       { name: "Rigid Board Boxes", href: "/luxury-packaging/rigid-boxes", icon: "rigid-boxes" },
       { name: "Cardboard Boxes", href: "/retail-packaging/folding-cartons", icon: "folding-cartons" },
+      productAs("Mylar Bags", "mylar-bags", "paper-bags"),
+      productAs("Stand-Up Pouches", "stand-up-pouches", "paper-bags"),
     ],
     extra: {
       name: "Not sure which board? Read the materials guide",
@@ -140,6 +146,7 @@ export const navMenus: NavMenu[] = [
       product("Thank You Cards", "thank-you-cards"),
       product("Hang Tags", "hang-tags"),
       product("Butter Paper", "butter-paper"),
+      productAs("Wrapping & Tissue Paper", "wrapping-paper", "butter-paper"),
       product("Paper Bags", "paper-bags"),
       { name: "Packaging Sleeves", href: "/retail-packaging/sleeve-boxes", icon: "sleeve-boxes" },
       // Business stationery

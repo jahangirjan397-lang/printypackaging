@@ -113,7 +113,7 @@ export const categories: Category[] = [
       "bakery-boxes",
       "burger-boxes",
       "pizza-boxes",
-      "gable-boxes",
+      "gable-boxes", "mylar-bags", "stand-up-pouches", "paper-cups",
     ],
     benefits: [
       "Branded food packaging and wrapping options",
@@ -166,7 +166,7 @@ export const categories: Category[] = [
       "paper-bags",
       "labels-stickers",
       "hang-tags",
-      "kraft-boxes",
+      "kraft-boxes", "cigarette-boxes", "vape-boxes", "pre-roll-boxes", "hemp-boxes",
     ],
     benefits: [
       "Better shelf presentation for product brands",
@@ -457,7 +457,7 @@ export const categories: Category[] = [
       "hamper boxes",
       "magnetic gift boxes",
     ]),
-    productSlugs: ["christmas-boxes", "chocolate-boxes", "gift-boxes", "magnetic-boxes", "rigid-boxes", "drawer-boxes", "paper-bags", "greeting-cards"],
+    productSlugs: ["christmas-boxes", "chocolate-boxes", "gift-boxes", "magnetic-boxes", "rigid-boxes", "drawer-boxes", "paper-bags", "greeting-cards", "wrapping-paper"],
     benefits: [
       "Magnetic and ribbon closures for a memorable unboxing",
       "Inserts for hampers with several items",

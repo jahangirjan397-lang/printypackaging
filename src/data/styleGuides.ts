@@ -1,5 +1,6 @@
 import { businessPromises } from "./businessInfo";
 import { industryBoxGuides } from "./industryBoxGuides";
+import { flexibleAndTobaccoGuides } from "./flexibleAndTobaccoGuides";
 
 // Order promises come from /admin -> Business Info, so every style page
 // shows the same delivery time (no minimum order).
@@ -1060,7 +1061,7 @@ const boxStyleGuides: StyleGuide[] = [
   },
 ];
 
-export const styleGuides: StyleGuide[] = [...boxStyleGuides, ...industryBoxGuides];
+export const styleGuides: StyleGuide[] = [...boxStyleGuides, ...industryBoxGuides, ...flexibleAndTobaccoGuides];
 
 export function getStyleGuide(slug: string) {
   return styleGuides.find((guide) => guide.slug === slug);

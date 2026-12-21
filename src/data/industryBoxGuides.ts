@@ -2,9 +2,9 @@ import { businessPromises } from "./businessInfo";
 import type { StyleGuide } from "./styleGuides";
 
 // Industry box pages added from the SEO team's new menu (owner 2026-12-21).
-// Only card, paperboard, corrugated and rigid-board boxes: Printy does not make
-// tins, jars, mylar or poly bags, pouches, tote bags or paper cups, so those
-// pages are left out on purpose. Each page reuses its parent product's photos.
+// Card, paperboard, corrugated and rigid-board boxes. Bags, pouches, cups, wrap
+// and tobacco/vape/hemp boxes are in flexibleAndTobaccoGuides.ts. Printy does
+// not make tins. Each page reuses its parent product's photos.
 
 const PRODUCTION = businessPromises.productionTime;
 
