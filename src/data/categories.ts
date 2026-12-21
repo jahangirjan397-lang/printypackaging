@@ -107,7 +107,7 @@ export const categories: Category[] = [
       "takeaway packaging",
       "takeaway packaging",
     ]),
-    productSlugs: [
+    productSlugs: ["coffee-boxes", "tea-boxes", "cereal-boxes", "spice-boxes", 
       "food-packaging",
       "butter-paper",
       "bakery-boxes",
@@ -158,7 +158,7 @@ export const categories: Category[] = [
       "hang tags",
       "product packaging",
     ]),
-    productSlugs: [
+    productSlugs: ["product-boxes", "bottle-boxes", "electronics-boxes", "stationery-boxes", 
       "folding-cartons",
       "display-boxes",
       "window-boxes",
@@ -383,7 +383,7 @@ export const categories: Category[] = [
       "truffle boxes",
       "chocolate packaging",
     ]),
-    productSlugs: ["drawer-boxes", "gift-boxes", "window-boxes", "display-boxes", "pillow-boxes", "sleeve-boxes"],
+    productSlugs: ["chocolate-boxes", "drawer-boxes", "gift-boxes", "window-boxes", "display-boxes", "pillow-boxes", "sleeve-boxes"],
     benefits: [
       "Cavity inserts that keep chocolates from touching",
       "Gift-ready rigid and drawer boxes for festive seasons",
@@ -457,7 +457,7 @@ export const categories: Category[] = [
       "hamper boxes",
       "magnetic gift boxes",
     ]),
-    productSlugs: ["gift-boxes", "magnetic-boxes", "rigid-boxes", "drawer-boxes", "paper-bags", "greeting-cards"],
+    productSlugs: ["christmas-boxes", "chocolate-boxes", "gift-boxes", "magnetic-boxes", "rigid-boxes", "drawer-boxes", "paper-bags", "greeting-cards"],
     benefits: [
       "Magnetic and ribbon closures for a memorable unboxing",
       "Inserts for hampers with several items",
@@ -531,7 +531,7 @@ export const categories: Category[] = [
       "cleaning product packaging",
       "home decor boxes",
     ]),
-    productSlugs: ["tuck-end-boxes", "folding-cartons", "hang-tab-boxes", "window-boxes", "shipping-boxes", "display-boxes"],
+    productSlugs: ["kitchenware-boxes", "hardware-boxes", "auto-parts-boxes", "tuck-end-boxes", "folding-cartons", "hang-tab-boxes", "window-boxes", "shipping-boxes", "display-boxes"],
     benefits: [
       "Room for barcodes, instructions and warnings",
       "Hang tab boxes for peg displays in stores",
@@ -642,7 +642,7 @@ export const categories: Category[] = [
       "wedding invitations",
       "event printing",
     ]),
-    productSlugs: ["pillow-boxes", "gift-boxes", "invitation-cards", "paper-bags", "table-tents", "tickets"],
+    productSlugs: ["favor-boxes", "pillow-boxes", "gift-boxes", "invitation-cards", "paper-bags", "table-tents", "tickets"],
     benefits: [
       "Favour boxes for sweets, gifts and keepsakes",
       "Invitations, table cards and tickets in one matching design",
@@ -679,7 +679,7 @@ export const categories: Category[] = [
       "pharma cartons",
       "healthcare packaging",
     ]),
-    productSlugs: ["pharmaceutical-boxes", "tuck-end-boxes", "folding-cartons", "labels-stickers", "booklets", "display-boxes"],
+    productSlugs: ["cbd-oil-boxes", "pharmaceutical-boxes", "tuck-end-boxes", "folding-cartons", "labels-stickers", "booklets", "display-boxes"],
     benefits: [
       "Space for batch number, expiry date and barcodes",
       "Sharp small text for dosage and ingredient lists",

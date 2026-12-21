@@ -11,7 +11,7 @@ export default function CustomerReviewsSection() {
     customerReviews.length;
 
   return (
-    <section className="bg-white px-5 py-16 md:px-8 md:py-20">
+    <section id="reviews" className="scroll-mt-24 bg-white px-5 py-16 md:px-8 md:py-20">
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
