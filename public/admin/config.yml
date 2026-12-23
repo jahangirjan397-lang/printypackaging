@@ -259,6 +259,12 @@ collections:
           - label: Heading
             name: heading
             widget: string
+          - label: Sub-section (H3)
+            name: subSection
+            widget: boolean
+            default: false
+            required: false
+            hint: "Sirf tab on karein jab yeh hissa upar wale section ke andar aata ho. Off = main section (H2)."
           - label: Text
             name: body
             widget: text

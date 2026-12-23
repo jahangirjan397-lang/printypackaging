@@ -365,9 +365,16 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                   key={section.heading}
                   id={headingId(section.heading)}
                 >
-                  <h2 className="text-3xl font-black tracking-tight text-[#07111F]">
-                    {section.heading}
-                  </h2>
+                  {/* The post title is the only H1. Sections are H2, sub-sections H3. */}
+                  {section.subSection && sectionIndex > 0 ? (
+                    <h3 className="text-2xl font-black tracking-tight text-[#07111F]">
+                      {section.heading}
+                    </h3>
+                  ) : (
+                    <h2 className="text-3xl font-black tracking-tight text-[#07111F]">
+                      {section.heading}
+                    </h2>
+                  )}
 
                   {section.body.split(/\n\s*\n/).map((paragraph) => (
                     <p

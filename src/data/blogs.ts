@@ -26,6 +26,8 @@ export type BlogPost = {
   keyTakeaways: string[];
   sections: {
     heading: string;
+    // true = sub-section of the section above it (H3 instead of H2)
+    subSection?: boolean;
     // Separate paragraphs with a blank line ("\n\n")
     body: string;
     table?: {
@@ -45,6 +47,8 @@ type BlogFile = Omit<BlogPost, "sections" | "keyTakeaways"> & {
   keyTakeaways?: string[];
   sections: {
     heading: string;
+    // true = sub-section of the section above it (H3 instead of H2)
+    subSection?: boolean;
     body: string;
     tableCaption?: string;
     // One row per line, cells separated by "|". The first line is the header.
@@ -75,6 +79,7 @@ function toPost(file: BlogFile): BlogPost {
     faqs: file.faqs ?? [],
     sections: (file.sections ?? []).map((section) => ({
       heading: section.heading,
+      subSection: section.subSection ?? false,
       body: section.body ?? "",
       table: section.table?.trim()
         ? parseTable(section.table, section.tableCaption ?? "")
