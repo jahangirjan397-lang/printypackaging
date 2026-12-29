@@ -6,9 +6,9 @@ import { useEffect, useRef, useSyncExternalStore } from "react";
 // main buttons and along the bottom of the screen. It turns itself on and off
 // by date, and visitors can switch it off with the snowflake button.
 
-// First and last day of the season, as [month, day]
+// US winter, December to the end of February. First and last day, as [month, day]
 const seasonStart = [12, 1];
-const seasonEnd = [1, 31];
+const seasonEnd = [2, 29];
 
 const storageKey = "printy-snow";
 // Snow collects on these. Kept short: their position is read on every frame.
@@ -114,12 +114,12 @@ type Flake = {
 
 function makeFlake(width: number, height: number, anywhere: boolean): Flake {
   const depth = Math.random();
-  const crystal = depth > 0.8;
+  const crystal = depth > 0.85;
   return {
     x: Math.random() * width,
     y: anywhere ? Math.random() * height : -20,
-    size: crystal ? 12 + Math.random() * 8 : 4 + depth * 7,
-    speed: 22 + depth * 42,
+    size: crystal ? 10 + Math.random() * 6 : 3.5 + depth * 5,
+    speed: 18 + depth * 32,
     sway: 8 + Math.random() * 18,
     phase: Math.random() * Math.PI * 2,
     angle: Math.random() * Math.PI,
@@ -183,7 +183,7 @@ function runSnow(canvas: HTMLCanvasElement, settled: HTMLCanvasElement) {
       target.style.height = `${height}px`;
       context?.setTransform(ratio, 0, 0, ratio, 0, 0);
     }
-    const count = Math.round(Math.min(90, Math.max(26, (width * height) / 13000)));
+    const count = Math.round(Math.min(45, Math.max(14, (width * height) / 26000)));
     flakes = Array.from({ length: count }, (_, i) => flakes[i] ?? makeFlake(width, height, true));
   }
 
@@ -212,6 +212,7 @@ function runSnow(canvas: HTMLCanvasElement, settled: HTMLCanvasElement) {
     if (!ctx || !settledCtx) return;
 
     ctx.clearRect(0, 0, width, height);
+    ctx.globalAlpha = 0.75;
     for (let i = 0; i < flakes.length; i++) {
       const flake = flakes[i];
       flake.y += flake.speed * seconds;
@@ -235,14 +236,14 @@ function runSnow(canvas: HTMLCanvasElement, settled: HTMLCanvasElement) {
     settledCtx.strokeStyle = "rgba(158,196,220,0.6)";
     settledCtx.lineWidth = 1;
     for (const ledge of ledges) {
-      ledge.depth = Math.min(8, ledge.depth + seconds * 0.6);
+      ledge.depth = Math.min(5, ledge.depth + seconds * 0.4);
       const box = ledge.element.getBoundingClientRect();
       const radius = Number.parseFloat(getComputedStyle(ledge.element).borderTopLeftRadius) || 0;
       // Only the flat part of the top edge, so rounded buttons look right
       const inset = Math.min(radius, box.height / 2) * 0.55;
       drawMound(settledCtx, box.left + inset, box.right - inset, box.top + 2, ledge.depth, ledge.seed);
     }
-    bank = Math.min(14, bank + seconds * 0.5);
+    bank = Math.min(8, bank + seconds * 0.3);
     drawMound(settledCtx, -30, width + 30, height + 1, bank, 1.7);
   }
 
