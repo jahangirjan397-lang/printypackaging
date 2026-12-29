@@ -114,7 +114,7 @@ type Flake = {
 
 function makeFlake(width: number, height: number, anywhere: boolean): Flake {
   const depth = Math.random();
-  const crystal = depth > 0.85;
+  const crystal = depth > 0.8;
   return {
     x: Math.random() * width,
     y: anywhere ? Math.random() * height : -20,
@@ -183,7 +183,7 @@ function runSnow(canvas: HTMLCanvasElement, settled: HTMLCanvasElement) {
       target.style.height = `${height}px`;
       context?.setTransform(ratio, 0, 0, ratio, 0, 0);
     }
-    const count = Math.round(Math.min(45, Math.max(14, (width * height) / 26000)));
+    const count = Math.round(Math.min(120, Math.max(36, (width * height) / 9500)));
     flakes = Array.from({ length: count }, (_, i) => flakes[i] ?? makeFlake(width, height, true));
   }
 
@@ -212,7 +212,7 @@ function runSnow(canvas: HTMLCanvasElement, settled: HTMLCanvasElement) {
     if (!ctx || !settledCtx) return;
 
     ctx.clearRect(0, 0, width, height);
-    ctx.globalAlpha = 0.75;
+    ctx.globalAlpha = 0.85;
     for (let i = 0; i < flakes.length; i++) {
       const flake = flakes[i];
       flake.y += flake.speed * seconds;
