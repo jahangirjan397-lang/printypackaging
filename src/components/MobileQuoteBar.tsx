@@ -9,10 +9,10 @@ export default function MobileQuoteBar({
 }) {
   return (
     <>
-      {/* Only on pages with the bar: lift WhatsApp and the cookie notice above it */}
+      {/* Only on pages with the bar: lift WhatsApp, the snow button and the cookie notice above it */}
       <style>
         {
-          "@media (max-width: 767px){.floating-whatsapp{bottom:5.25rem !important}#analytics-consent{bottom:5rem !important}}"
+          "@media (max-width: 767px){.floating-whatsapp{bottom:5.25rem !important}.floating-snow{bottom:9.5rem !important}#analytics-consent{bottom:5rem !important}}"
         }
       </style>
       <div

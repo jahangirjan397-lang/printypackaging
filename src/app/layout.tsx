@@ -6,6 +6,7 @@ import SiteFooterGate from "@/components/SiteFooterGate";
 import HideOnRoutes from "@/components/HideOnRoutes";
 import LiveChatWidget from "@/components/LiveChatWidget";
 import FloatingActions from "@/components/FloatingActions";
+import SnowEffect from "@/components/SnowEffect";
 import WhatsAppRegion from "@/components/WhatsAppRegion";
 import "./globals.css";
 import AnalyticsClickTracker from "@/components/AnalyticsClickTracker";
@@ -217,6 +218,7 @@ export default function RootLayout({
         </HideOnRoutes>
         <LiveChatWidget />
         <FloatingActions />
+        <SnowEffect />
         <WhatsAppRegion />
         <AnalyticsClickTracker />
         <LeadSourceTracker />
