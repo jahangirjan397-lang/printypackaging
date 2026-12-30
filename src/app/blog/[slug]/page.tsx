@@ -62,6 +62,25 @@ function headingId(heading: string) {
     .replace(/^-+|-+$/g, "");
 }
 
+// Links in the text and tables are written as [text](/page) or [text](https://…)
+function withLinks(text: string) {
+  return text.split(/(\[[^\]]+\]\((?:\/|https:\/\/)[^)\s]*\))/).map((part, index) => {
+    const link = part.match(/^\[([^\]]+)\]\((.+)\)$/);
+    if (!link) return part;
+    const className =
+      "font-bold text-[#007C91] underline underline-offset-4 transition hover:text-[#FF6A00]";
+    return link[2].startsWith("/") ? (
+      <Link key={index} href={link[2]} prefetch={false} className={className}>
+        {link[1]}
+      </Link>
+    ) : (
+      <a key={index} href={link[2]} target="_blank" rel="noopener" className={className}>
+        {link[1]}
+      </a>
+    );
+  });
+}
+
 type BlogPostPageProps = {
   params: Promise<{
     slug: string;
@@ -381,7 +400,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                       key={paragraph.slice(0, 40)}
                       className="mt-4 text-lg leading-9 text-slate-600"
                     >
-                      {paragraph}
+                      {withLinks(paragraph)}
                     </p>
                   ))}
 
@@ -404,11 +423,11 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                               {row.map((cell, index) =>
                                 index === 0 ? (
                                   <th key={cell} scope="row" className="px-5 py-4 font-black text-[#07111F]">
-                                    {cell}
+                                    {withLinks(cell)}
                                   </th>
                                 ) : (
                                   <td key={`${row[0]}-${index}`} className="px-5 py-4 text-slate-600">
-                                    {cell}
+                                    {withLinks(cell)}
                                   </td>
                                 ),
                               )}

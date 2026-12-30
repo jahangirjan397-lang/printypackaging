@@ -268,7 +268,7 @@ collections:
           - label: Text
             name: body
             widget: text
-            hint: "Naya paragraph shuru karne ke liye ek line khaali chhor dein (2 baar Enter)."
+            hint: "Naya paragraph shuru karne ke liye ek line khaali chhor dein (2 baar Enter). Link: [likhai](/page-ka-link)"
           - label: Table title (optional)
             name: tableCaption
             widget: string
