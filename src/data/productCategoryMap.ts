@@ -60,7 +60,9 @@ export const primaryCategoryByProduct: Record<string, string> = {
   "spice-boxes": "food-packaging",
   "bottle-boxes": "retail-packaging",
   "cbd-oil-boxes": "health-pharma-packaging",
+  "health-boxes": "health-pharma-packaging",
   "christmas-boxes": "gift-packaging",
+  "holiday-boxes": "gift-packaging",
   "electronics-boxes": "retail-packaging",
   "auto-parts-boxes": "household-packaging",
   "hardware-boxes": "household-packaging",
@@ -123,6 +125,8 @@ export const categorySlugs = [
   "health-pharma-packaging",
   "ecommerce-packaging",
   "custom-printing",
+  "restaurant-prints",
+  "packaging-prints",
 ];
 
 // true for /<category> and /<category>/<product>

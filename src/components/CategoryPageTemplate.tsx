@@ -60,8 +60,9 @@ export default function CategoryPageTemplate({
 }: {
   category: Category;
 }) {
-  const categoryProducts = products.filter((product) =>
-    category.productSlugs.includes(product.slug)
+  // In the order the category lists them
+  const categoryProducts = category.productSlugs.flatMap(
+    (slug) => products.find((product) => product.slug === slug) ?? [],
   );
 
   const heroProduct = categoryProducts[0];
@@ -194,7 +195,7 @@ export default function CategoryPageTemplate({
 
               <h1 className="mt-5 text-4xl font-black leading-tight md:text-7xl">
                 {category.name}
-                {" "}<span className="block text-2xl text-white/80 md:text-4xl">Ideas &amp; Box Styles</span>
+                {" "}<span className="block text-2xl text-white/80 md:text-4xl">{category.slug.endsWith("-prints") ? "Printed with Your Logo" : "Ideas & Box Styles"}</span>
               </h1>
 
               <p className="mt-5 text-2xl font-black text-[#FF6A00]">

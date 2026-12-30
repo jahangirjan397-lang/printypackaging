@@ -49,7 +49,9 @@ export async function generateMetadata({
 
   const categoryUrl = `${siteUrl}${categoryPath(category.slug)}`;
   const title = metaTitle(
-    `${category.name}: Box Styles & Ideas | ${brandName}`,
+    category.slug.endsWith("-prints")
+      ? `Custom ${category.name} with Your Logo | ${brandName}`
+      : `${category.name}: Box Styles & Ideas | ${brandName}`,
     `${category.name} | ${brandName}`
   );
   const description = metaDescription(

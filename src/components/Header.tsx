@@ -6,12 +6,7 @@ import BrandLogo from "@/components/BrandLogo";
 import PackagingSearch from "@/components/PackagingSearch";
 import NavIcon from "@/components/NavIcon";
 import { salesPhone } from "@/data/businessInfo";
-import { navMenus, type NavMenu } from "@/data/navigation";
-
-const simpleLinks = [
-  { name: "About Us", href: "/about" },
-  { name: "Contact", href: "/contact" },
-];
+import { navLinks, navMenus, type NavMenu } from "@/data/navigation";
 
 export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -81,31 +76,11 @@ export default function Header() {
 
     <header className="sticky top-0 z-50 bg-white shadow-sm">
       <div className="border-b border-slate-200 bg-white/95">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-3 sm:gap-4 sm:px-5 sm:py-4 md:px-8 md:py-5 2xl:max-w-[1520px] 2xl:px-10">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-3 sm:gap-4 sm:px-5 sm:py-4 md:px-8 md:py-5 lg:py-3 2xl:max-w-[1520px] 2xl:px-10">
           <div className="shrink-0">
             <span className="sm:hidden"><BrandLogo variant="dark" size="small" /></span>
             <span className="hidden sm:inline-flex"><BrandLogo variant="dark" size="default" /></span>
           </div>
-
-          <nav
-            aria-label="Main"
-            className="relative hidden items-center gap-4 whitespace-nowrap text-sm font-black text-[#07111F] xl:flex 2xl:gap-7"
-          >
-            {navMenus.map((menu) => (
-              <DesktopMenu key={menu.title} menu={menu} />
-            ))}
-
-            {simpleLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                prefetch={false}
-                className="transition hover:text-[#FF6A00]"
-              >
-                {link.name}
-              </Link>
-            ))}
-          </nav>
 
           <div className="flex shrink-0 items-center gap-2 sm:gap-3">
             <PackagingSearch />
@@ -128,7 +103,7 @@ export default function Header() {
             <button
               type="button"
               onClick={() => (mobileOpen ? closeMobile() : setMobileOpen(true))}
-              className="rounded-xl border border-slate-300 px-3 py-2 text-sm font-black text-[#07111F] transition hover:border-[#FF6A00] hover:text-[#FF6A00] xl:hidden"
+              className="rounded-xl border border-slate-300 px-3 py-2 text-sm font-black text-[#07111F] transition hover:border-[#FF6A00] hover:text-[#FF6A00] lg:hidden"
               aria-expanded={mobileOpen}
               aria-label="Toggle mobile navigation"
             >
@@ -137,8 +112,31 @@ export default function Header() {
           </div>
         </div>
 
+        {/* The menu has its own row: eight items do not fit beside the logo */}
+        <div className="hidden border-t border-slate-100 lg:block">
+          <nav
+            aria-label="Main"
+            className="relative mx-auto flex max-w-7xl items-center justify-center gap-5 whitespace-nowrap px-8 py-3 text-sm font-black text-[#07111F] xl:gap-8 2xl:max-w-[1520px] 2xl:gap-10"
+          >
+            {navMenus.map((menu) => (
+              <DesktopMenu key={menu.title} menu={menu} />
+            ))}
+
+            {navLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                prefetch={false}
+                className="transition hover:text-[#FF6A00]"
+              >
+                {link.name}
+              </Link>
+            ))}
+          </nav>
+        </div>
+
         {mobileOpen && (
-          <div className="max-h-[calc(100vh-7rem)] overflow-y-auto border-t border-slate-200 bg-white px-4 py-4 shadow-xl xl:hidden">
+          <div className="max-h-[calc(100vh-7rem)] overflow-y-auto border-t border-slate-200 bg-white px-4 py-4 shadow-xl lg:hidden">
             <div className="grid gap-2 text-sm font-black text-[#07111F]">
               {navMenus.map((menu) => {
                 const isOpen = openSection === menu.title;
@@ -183,7 +181,7 @@ export default function Header() {
                 );
               })}
 
-              {simpleLinks.map((link) => (
+              {navLinks.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
@@ -243,7 +241,7 @@ function DesktopMenu({ menu }: { menu: NavMenu }) {
   const open = () => setOpened(true);
 
   return (
-    <div className="group -my-8 py-8" onMouseEnter={open} onFocus={open}>
+    <div className="group -my-3 py-3" onMouseEnter={open} onFocus={open}>
       <button
         type="button"
         aria-haspopup="true"
@@ -256,7 +254,7 @@ function DesktopMenu({ menu }: { menu: NavMenu }) {
       </button>
 
       <div
-        className={`invisible absolute left-1/2 top-[calc(100%+2rem)] z-50 ${width} -translate-x-1/2 whitespace-normal rounded-2xl border border-slate-200 bg-white p-4 opacity-0 shadow-2xl shadow-slate-900/15 transition-all duration-200 group-hover:visible group-hover:opacity-100 group-has-[:focus-visible]:visible group-has-[:focus-visible]:opacity-100`}
+        className={`invisible absolute left-1/2 top-[calc(100%+0.75rem)] z-50 ${width} -translate-x-1/2 whitespace-normal rounded-2xl border border-slate-200 bg-white p-4 opacity-0 shadow-2xl shadow-slate-900/15 transition-all duration-200 group-hover:visible group-hover:opacity-100 group-has-[:focus-visible]:visible group-has-[:focus-visible]:opacity-100`}
       >
         <ul className={`grid gap-x-2 gap-y-0.5 ${columns}`}>
           {menu.items.map((item) => (

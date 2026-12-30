@@ -11,6 +11,7 @@ const productLinks = [
   { label: "Food Packaging", href: "/food-packaging/food-packaging" },
   { label: "Butter Paper", href: "/food-packaging/butter-paper" },
   { label: "Labels & Stickers", href: "/retail-packaging/labels-stickers" },
+  { label: "Custom Printing", href: "/custom-printing" },
 ];
 
 const companyLinks = [
@@ -40,6 +41,11 @@ const guideLinks = [
   { label: "Artwork & Dieline Guide", href: "/artwork-guide" },
   { label: "Sample & Material Guide", href: "/sample-kit" },
   { label: "Packaging Buying Guide", href: "/packaging-guide" },
+  { label: "Dieline Library", href: "/dielines" },
+  { label: "Dieline Generator", href: "/dieline-generator" },
+  { label: "Nutrition Label Generator", href: "/nutrition-label-generator" },
+  { label: "Design Services", href: "/design-services" },
+  { label: "How Ordering Works", href: "/custom-packaging" },
 ];
 
 const marketLinks = [

@@ -18,6 +18,7 @@ import {
 import { getStyleGuide, styleGuides } from "../data/styleGuides";
 import { categoryPath, primaryCategoryByProduct, productPath } from "../data/productCategoryMap";
 import { getCategoryBySlug } from "../data/categories";
+import { productGroups } from "../data/navigation";
 
 function getProductVisualLabel(product: Product) {
   const name = product.name.toLowerCase();
@@ -57,6 +58,10 @@ function getProductVisualLabel(product: Product) {
 function getRelatedProducts(product: Product) {
   const hasImage = (item: Product) => Boolean(item.images?.[0]?.src);
 
+  const groupProducts = (productGroups[product.slug] ?? []).flatMap(
+    (slug) => products.find((item) => item.slug === slug && hasImage(item)) ?? [],
+  );
+
   const sameCategoryProducts = products.filter(
     (item) =>
       item.slug !== product.slug &&
@@ -71,7 +76,9 @@ function getRelatedProducts(product: Product) {
       hasImage(item)
   );
 
-  return [...sameCategoryProducts, ...fallbackProducts].slice(0, 4);
+  return [
+    ...new Set([...groupProducts, ...sameCategoryProducts, ...fallbackProducts]),
+  ].slice(0, 4);
 }
 
 export default function ProductPageTemplate({ product }: { product: Product }) {
