@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Header from "../components/Header";
 import Hero from "../components/Hero";
 import StatsBar from "../components/StatsBar";
 import BrandTypesStrip from "../components/BrandTypesStrip";
@@ -60,7 +59,6 @@ function isNewYearSeason() {
 export default function Home() {
   return (
     <>
-      <Header />
       <Hero newYear={isNewYearSeason()} />
       <BrandTypesStrip />
       <StatsBar />

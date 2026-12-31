@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { metaDescription, metaTitle } from "@/lib/seo";
 import { notFound } from "next/navigation";
-import Header from "../../../components/Header";
 import ProductPageTemplate from "../../../components/ProductPageTemplate";
 import { getProductBySlug, products } from "../../../data/products";
 import { primaryCategoryByProduct, productPath } from "../../../data/productCategoryMap";
@@ -109,7 +108,6 @@ export default async function ProductPage({ params }: PageProps) {
 
   return (
     <>
-      <Header />
       <ProductPageTemplate product={product} />
     </>
   );

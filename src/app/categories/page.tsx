@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import Header from "../../components/Header";
 import { categories } from "../../data/categories";
 import { products } from "../../data/products";
 import { categoryPath } from "../../data/productCategoryMap";
@@ -103,8 +102,6 @@ export default function CategoriesPage() {
 
   return (
     <>
-      <Header />
-
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

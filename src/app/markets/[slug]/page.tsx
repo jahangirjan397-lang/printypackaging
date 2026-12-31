@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Header from "../../../components/Header";
 import MarketPageTemplate from "../../../components/MarketPageTemplate";
 import { getMarketBySlug, markets } from "../../../data/markets";
 import { products } from "../../../data/products";
@@ -137,8 +136,6 @@ export default async function MarketPage({ params }: PageProps) {
 
   return (
     <>
-      <Header />
-
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

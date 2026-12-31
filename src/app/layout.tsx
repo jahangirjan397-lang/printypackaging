@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import AnalyticsConsent from "@/components/AnalyticsConsent";
-import HeaderGate from "@/components/HeaderGate";
+import Header from "@/components/Header";
 import SiteFooterGate from "@/components/SiteFooterGate";
 import HideOnRoutes from "@/components/HideOnRoutes";
 import LiveChatWidget from "@/components/LiveChatWidget";
@@ -211,7 +211,12 @@ export default function RootLayout({
           }}
         />
 
-        <HeaderGate />
+        {/* The only place the header is added. Pages must not add their own:
+            the path is not reliable while a page is rebuilt on the server,
+            which once showed the header twice. Printy Studio has its own. */}
+        <HideOnRoutes routes={["/design-services"]}>
+          <Header />
+        </HideOnRoutes>
         {children}
         <HideOnRoutes routes={["/design-services"]}>
           <SiteFooterGate />

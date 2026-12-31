@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Header from "../../components/Header";
 import CategoryPageTemplate from "../../components/CategoryPageTemplate";
 import { categories, getCategoryBySlug } from "../../data/categories";
 import { products } from "../../data/products";
@@ -150,8 +149,6 @@ export default async function CategoryPage({ params }: PageProps) {
 
   return (
     <>
-      <Header />
-
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

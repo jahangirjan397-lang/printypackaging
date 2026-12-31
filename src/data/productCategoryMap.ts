@@ -131,12 +131,6 @@ export const categorySlugs = [
   "packaging-prints",
 ];
 
-// true for /<category> and /<category>/<product>
-export function isCategoryOrProductPath(pathname: string) {
-  const first = pathname.split("/")[1] ?? "";
-  return categorySlugs.includes(first);
-}
-
 export function isProductPath(pathname: string) {
   const parts = pathname.split("/").filter(Boolean);
   return parts.length === 2 && primaryCategoryByProduct[parts[1]] === parts[0];

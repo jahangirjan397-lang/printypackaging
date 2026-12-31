@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import Header from "../../components/Header";
 import { categories as packagingCategories } from "../../data/categories";
 import type { Product } from "../../data/products";
 import { products } from "../../data/products";
@@ -175,8 +174,6 @@ export default function ProductsPage() {
 
   return (
     <>
-      <Header />
-
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
