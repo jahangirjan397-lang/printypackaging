@@ -60,7 +60,7 @@ const faqSchema = {
 
 export default function FAQ() {
   return (
-    <section id="faq" className="bg-white px-4 py-16 sm:px-5 md:px-8 md:py-20">
+    <section id="faq" className="bg-white px-4 py-10 sm:px-5 md:px-8 md:py-12">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}

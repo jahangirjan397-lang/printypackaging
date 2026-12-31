@@ -36,7 +36,7 @@ const confidenceVisuals = [
 
 export default function PremiumPackagingShowcase() {
   return (
-    <section className="bg-white px-4 py-14 sm:px-6 md:py-16 lg:px-8">
+    <section className="bg-white px-4 py-10 sm:px-6 md:py-12 lg:px-8">
       <div className="mx-auto max-w-7xl 2xl:max-w-[1520px]">
         <div className="mx-auto max-w-3xl text-center">
           <h2 className="text-balance text-3xl font-black leading-tight tracking-tight text-[#07111F] sm:text-4xl lg:text-5xl">

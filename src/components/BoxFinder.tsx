@@ -1,11 +1,13 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import NavIcon from "@/components/NavIcon";
 import { products } from "@/data/products";
 import { productPath } from "../data/productCategoryMap";
 
-type Choice = { label: string; value: string };
+type Choice = { label: string; value: string; slug?: string };
 
 const productTypes: Array<Choice & { slug: string }> = [
   { label: "Cosmetics and skincare", value: "cosmetics", slug: "cosmetic-boxes" },
@@ -75,6 +77,28 @@ export default function BoxFinder() {
       ? productBySlug(chosenPriority.slug)
       : undefined;
 
+  // Hold the entrance animation until the section scrolls into view. Without
+  // JavaScript (or with reduced motion) everything is simply visible.
+  const sectionRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section || section.getBoundingClientRect().top < window.innerHeight) return;
+    section.classList.add("bf-wait");
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        section.classList.remove("bf-wait");
+        observer.disconnect();
+      },
+      { rootMargin: "0px 0px -15% 0px" },
+    );
+    observer.observe(section);
+    return () => {
+      observer.disconnect();
+      section.classList.remove("bf-wait");
+    };
+  }, []);
+
   function reset() {
     setType("");
     setPriority("");
@@ -82,9 +106,21 @@ export default function BoxFinder() {
   }
 
   return (
-    <section id="box-finder" className="bg-white px-5 py-16 md:px-8 md:py-20">
-      <div className="mx-auto max-w-5xl">
-        <div className="text-center">
+    <section ref={sectionRef} id="box-finder" className="relative overflow-hidden bg-white px-5 py-10 md:px-8 md:py-12">
+      {/* Slow colour glows and floating boxes behind the card */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <span className="bf-glow absolute left-[4%] top-10 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(0,194,232,0.20),transparent_70%)]" />
+        <span className="bf-glow bf-glow-late absolute bottom-6 right-[4%] h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(255,106,0,0.16),transparent_70%)]" />
+        <span className="bf-float absolute left-[6%] top-[42%] hidden text-[#007C91]/30 xl:block">
+          <NavIcon name="mailer-boxes" className="h-20 w-20" />
+        </span>
+        <span className="bf-float bf-float-late absolute right-[6%] top-[24%] hidden text-[#FF6A00]/30 xl:block">
+          <NavIcon name="gift-boxes" className="h-20 w-20" />
+        </span>
+      </div>
+
+      <div className="relative mx-auto max-w-5xl">
+        <div className="bf-pop text-center">
           <p className="text-sm font-black uppercase tracking-[0.32em] text-[#FF6A00]">
             Box Finder
           </p>
@@ -97,23 +133,32 @@ export default function BoxFinder() {
           </p>
         </div>
 
-        <div className="mt-10 rounded-[2rem] border border-slate-200 bg-[#F7FAFC] p-6 shadow-sm md:p-8">
+        <div className="bf-border bf-pop mt-8 rounded-[2rem] p-[2px] shadow-[0_24px_70px_rgba(7,17,31,0.10)]">
+        <div className="rounded-[calc(2rem-2px)] bg-[#F7FAFC] p-6 md:p-8">
           <ol className="mb-8 flex items-center justify-center gap-2 text-xs font-black uppercase tracking-[0.16em]">
             {["Product", "Priority", "Quantity"].map((label, index) => (
               <li key={label} className="flex items-center gap-2">
                 <span
-                  className={`flex h-7 w-7 items-center justify-center rounded-full ${
+                  className={`flex h-8 w-8 items-center justify-center rounded-full transition-colors duration-300 ${
                     step > index + 1
-                      ? "bg-[#00C2E8] text-[#07111F]"
+                      ? "bf-done bg-[#00C2E8] text-[#07111F]"
                       : step === index + 1
-                        ? "bg-[#FF6A00] text-white"
+                        ? "bf-active bg-[#FF6A00] text-[#07111F]"
                         : "bg-slate-200 text-slate-500"
                   }`}
                 >
                   {step > index + 1 ? "✓" : index + 1}
                 </span>
                 <span className="hidden text-[#07111F] sm:inline">{label}</span>
-                {index < 2 && <span className="mx-1 h-px w-6 bg-slate-300" />}
+                {index < 2 && (
+                  <span className="mx-1 h-1 w-8 overflow-hidden rounded-full bg-slate-200 sm:w-14">
+                    <span
+                      className={`block h-full origin-left rounded-full bg-gradient-to-r from-[#00C2E8] to-[#FF6A00] transition-transform duration-500 ease-out motion-reduce:transition-none ${
+                        step > index + 1 ? "scale-x-100" : "scale-x-0"
+                      }`}
+                    />
+                  </span>
+                )}
               </li>
             ))}
           </ol>
@@ -143,7 +188,19 @@ export default function BoxFinder() {
           )}
 
           {step === 4 && main && (
-            <div className="text-center">
+            <div className="bf-result text-center">
+              {main.images?.[0] && (
+                <div className="relative mx-auto mb-6 aspect-[4/3] w-full max-w-xs overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-[0_18px_50px_rgba(7,17,31,0.14)]">
+                  <Image
+                    src={main.images[0].src}
+                    alt={main.images[0].alt}
+                    fill
+                    sizes="320px"
+                    className="object-cover"
+                  />
+                  <span aria-hidden="true" className="bf-shine absolute inset-0" />
+                </div>
+              )}
               <p className="text-sm font-black uppercase tracking-[0.2em] text-[#007C91]">
                 Our recommendation
               </p>
@@ -194,6 +251,7 @@ export default function BoxFinder() {
             </div>
           )}
         </div>
+        </div>
       </div>
     </section>
   );
@@ -210,17 +268,23 @@ function ChoiceGrid({
 }) {
   return (
     <fieldset>
-      <legend className="mb-5 w-full text-center text-xl font-black text-[#07111F]">
+      <legend className="bf-pop mb-5 w-full text-center text-xl font-black text-[#07111F]">
         {question}
       </legend>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {choices.map((choice) => (
+        {choices.map((choice, index) => (
           <button
             key={choice.value}
             type="button"
             onClick={() => onPick(choice.value)}
-            className="rounded-2xl border border-slate-200 bg-white px-4 py-4 text-sm font-black text-[#07111F] shadow-sm transition hover:-translate-y-0.5 hover:border-[#FF6A00] hover:text-[#FF6A00]"
+            style={{ animationDelay: `${120 + index * 45}ms` }}
+            className="bf-pop group flex items-center justify-center gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-4 text-sm font-black text-[#07111F] shadow-sm transition hover:-translate-y-1 hover:border-[#FF6A00] hover:text-[#C94F00] hover:shadow-[0_14px_34px_rgba(255,106,0,0.18)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6A00] active:scale-95"
           >
+            {choice.slug && (
+              <span className="text-[#007C91] transition duration-300 group-hover:-rotate-6 group-hover:scale-110 group-hover:text-[#FF6A00]">
+                <NavIcon name={choice.slug} className="h-8 w-8" />
+              </span>
+            )}
             {choice.label}
           </button>
         ))}

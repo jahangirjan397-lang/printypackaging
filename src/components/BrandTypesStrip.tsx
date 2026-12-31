@@ -103,7 +103,7 @@ const brandTypes = [
 
 export default function BrandTypesStrip() {
   return (
-    <section aria-labelledby="who-we-pack-for" className="bg-white pt-12">
+    <section aria-labelledby="who-we-pack-for" className="bg-white pt-10 md:pt-12">
       <div className="mx-auto max-w-4xl px-5 text-center">
         <h2
           id="who-we-pack-for"

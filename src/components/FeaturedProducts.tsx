@@ -4,8 +4,6 @@ import { products } from "../data/products";
 import {
   formatStartingPrice,
   getStartingPrice,
-  startingPriceNote,
-  SHOW_PRICES,
 } from "../data/startingPrices";
 import { productPath } from "../data/productCategoryMap";
 
@@ -30,7 +28,7 @@ export default function FeaturedProducts() {
   return (
     <section
       id="products"
-      className="bg-[linear-gradient(180deg,#F7FAFC_0%,#FFFFFF_100%)] px-4 py-14 sm:px-5 md:px-8 md:py-16"
+      className="bg-[linear-gradient(180deg,#F7FAFC_0%,#FFFFFF_100%)] px-4 py-10 sm:px-5 md:px-8 md:py-12"
     >
       <div className="mx-auto max-w-7xl 2xl:max-w-[1520px]">
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
@@ -112,25 +110,11 @@ export default function FeaturedProducts() {
           })}
         </div>
 
-        <div className="mt-8 rounded-3xl border border-slate-200 bg-white p-6 md:p-8">
-          <p className="text-sm leading-7 text-slate-600 md:text-base">
-            Three things set your price: the size of the box, how many you order
-            and the finish you choose. Bigger runs bring the price per box down.
-            If you want cheap custom boxes that still look good, stick to one or
-            two print colours and skip the extras. Buying in bulk? Ask us about
-            custom boxes wholesale rates and we&apos;ll show you the price
-            breaks.
-          </p>
-          {SHOW_PRICES && (
-            <p className="mt-3 text-xs leading-6 text-slate-500">
-              Prices shown are rough estimates for a standard size, not fixed
-              prices. {startingPriceNote}
-            </p>
-          )}
+        <div className="mt-8 text-center">
           <Link
             href="/products"
             prefetch={false}
-            className="mt-5 inline-flex rounded-full bg-[#07111F] px-6 py-3 text-sm font-black text-white transition hover:bg-[#FF6A00] hover:text-[#07111F]"
+            className="inline-flex rounded-full bg-[#07111F] px-6 py-3 text-sm font-black text-white transition hover:bg-[#FF6A00] hover:text-[#07111F]"
           >
             See All Custom Boxes
           </Link>

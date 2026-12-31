@@ -1,12 +1,10 @@
+import Image from "next/image";
 import Link from "next/link";
-
-type IndustryIconProps = {
-  type: "cosmetic" | "food" | "ecommerce" | "retail" | "gift" | "apparel";
-};
 
 const industries = [
   {
-    type: "cosmetic" as const,
+    image: "/images/products/cosmetic-boxes/cosmetic-boxes-hero-v3-brand.webp",
+    alt: "Printed cosmetic boxes for lipstick, serum, mascara and face cream",
     title: "Cosmetic Packaging",
     href: "/cosmetic-packaging",
     text: "Cartons and rigid boxes with space for your ingredient list and finishes that catch the eye on a shelf.",
@@ -15,10 +13,10 @@ const industries = [
       { label: "Serum boxes", href: "/retail-packaging/folding-cartons" },
       { label: "Skincare sets", href: "/luxury-packaging/rigid-boxes" },
     ],
-    tone: "bg-[#E6F9FC] text-[#007C91]",
   },
   {
-    type: "food" as const,
+    image: "/images/products/burger-boxes/burger-boxes-hero-v3-brand.webp",
+    alt: "Two printed burger boxes stacked for takeaway food",
     title: "Food Packaging",
     href: "/food-packaging",
     text: "Grease-resistant, food-grade boxes and wraps for bakeries, cafés and takeaway kitchens.",
@@ -27,10 +25,10 @@ const industries = [
       { label: "Burger boxes", href: "/food-packaging/burger-boxes" },
       { label: "Butter paper", href: "/food-packaging/butter-paper" },
     ],
-    tone: "bg-[#FFF0E4] text-[#C94F00]",
   },
   {
-    type: "ecommerce" as const,
+    image: "/images/products/mailer-boxes/mailer-boxes-hero-v3-brand.webp",
+    alt: "Open printed mailer box packed with products for an online order",
     title: "Ecommerce Packaging",
     href: "/ecommerce-packaging",
     text: "Custom mailer boxes and shipping boxes that protect your orders on the way and make a good first impression when they arrive.",
@@ -39,10 +37,10 @@ const industries = [
       { label: "Shipping boxes", href: "/ecommerce-packaging/shipping-boxes" },
       { label: "Inserts", href: "/ecommerce-packaging/subscription-boxes" },
     ],
-    tone: "bg-[#07111F] text-white",
   },
   {
-    type: "retail" as const,
+    image: "/images/products/display-boxes/display-boxes-front-v3-brand-e1.webp",
+    alt: "Printed counter display boxes filled with small retail cartons",
     title: "Retail Packaging",
     href: "/retail-packaging",
     text: "Shelf-ready cartons, counter displays and hang tab boxes that help your product get picked up in store.",
@@ -51,10 +49,10 @@ const industries = [
       { label: "Hang tab boxes", href: "/household-packaging/hang-tab-boxes" },
       { label: "Window boxes", href: "/retail-packaging/window-boxes" },
     ],
-    tone: "bg-[#E6F9FC] text-[#007C91]",
   },
   {
-    type: "gift" as const,
+    image: "/images/products/gift-boxes/gift-boxes-x1-brand.webp",
+    alt: "Magnetic gift box in aqua closed with a ribbon bow",
     title: "Gift Packaging",
     href: "/gift-packaging",
     text: "Magnetic, drawer and two-piece rigid boxes for corporate gifts, hampers and seasonal sets.",
@@ -63,10 +61,10 @@ const industries = [
       { label: "Drawer boxes", href: "/luxury-packaging/drawer-boxes" },
       { label: "Gift sets", href: "/gift-packaging/gift-boxes" },
     ],
-    tone: "bg-[#FFF0E4] text-[#C94F00]",
   },
   {
-    type: "apparel" as const,
+    image: "/images/products/apparel-boxes/apparel-boxes-hero-v3-brand-v2.webp",
+    alt: "Branded apparel box and paper bag with folded jeans",
     title: "Apparel Packaging",
     href: "/apparel-packaging",
     text: "Branded boxes, bags and hang tags for clothing, shoes and accessories.",
@@ -75,74 +73,12 @@ const industries = [
       { label: "Paper bags", href: "/retail-packaging/paper-bags" },
       { label: "Hang tags", href: "/apparel-packaging/hang-tags" },
     ],
-    tone: "bg-[#07111F] text-white",
   },
 ];
 
-function IndustryIcon({ type }: IndustryIconProps) {
-  const commonProps = {
-    viewBox: "0 0 24 24",
-    fill: "none",
-    stroke: "currentColor",
-    strokeWidth: 1.8,
-    strokeLinecap: "round" as const,
-    strokeLinejoin: "round" as const,
-    className: "h-7 w-7",
-    "aria-hidden": true,
-  };
-
-  switch (type) {
-    case "cosmetic":
-      return (
-        <svg {...commonProps}>
-          <path d="M9 3h6M10 3v4h4V3M8 7h8l1 3v10H7V10l1-3Z" />
-          <path d="M10 13h4M12 11v4" />
-        </svg>
-      );
-    case "food":
-      return (
-        <svg {...commonProps}>
-          <path d="M4 8h16l-2 12H6L4 8Z" />
-          <path d="M8 8c0-3 2-5 4-5s4 2 4 5" />
-          <path d="M9 13c2-2 4-2 6-1-1 3-3 5-6 5 0-2 0-3 0-4Z" />
-        </svg>
-      );
-    case "ecommerce":
-      return (
-        <svg {...commonProps}>
-          <path d="m4 7 8-4 8 4-8 4-8-4Z" />
-          <path d="M4 7v10l8 4 8-4V7M12 11v10" />
-          <path d="m8 5 8 4" />
-        </svg>
-      );
-    case "retail":
-      return (
-        <svg {...commonProps}>
-          <path d="M5 8h14l-1 13H6L5 8Z" />
-          <path d="M8 9V6a4 4 0 0 1 8 0v3" />
-          <path d="M9 14h6" />
-        </svg>
-      );
-    case "gift":
-      return (
-        <svg {...commonProps}>
-          <path d="M3 9h18v12H3V9ZM2 5h20v4H2V5ZM12 5v16" />
-          <path d="M12 5H8.5C6 5 6 2 8 2c2.2 0 4 3 4 3ZM12 5h3.5C18 5 18 2 16 2c-2.2 0-4 3-4 3Z" />
-        </svg>
-      );
-    default:
-      return (
-        <svg {...commonProps}>
-          <path d="m8 4 4-2 4 2 4 3-3 4v10H7V11L4 7l4-3Z" />
-          <path d="M9 4c.5 2 1.5 3 3 3s2.5-1 3-3" />
-        </svg>
-      );
-  }
-}
-
 export default function IndustryBuyerSection() {
   return (
-    <section className="bg-gradient-to-b from-slate-50 to-[#EEF7FA] px-4 py-12 sm:px-6 lg:px-8 lg:py-14">
+    <section className="bg-gradient-to-b from-slate-50 to-[#EEF7FA] px-4 py-10 sm:px-6 md:py-12 lg:px-8">
       <div className="mx-auto max-w-7xl">
         <div className="grid gap-5 lg:grid-cols-[0.85fr_1.15fr] lg:items-end">
           <h2 className="max-w-2xl text-3xl font-black tracking-tight text-[#07111F] sm:text-4xl lg:text-5xl">
@@ -161,15 +97,26 @@ export default function IndustryBuyerSection() {
           {industries.map((industry) => (
             <article
               key={industry.title}
-              className="group relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-6 shadow-[0_16px_45px_rgba(7,17,31,0.06)] transition hover:-translate-y-1 hover:border-cyan-200 hover:shadow-[0_24px_65px_rgba(7,17,31,0.10)]"
+              className="group relative overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-[0_16px_45px_rgba(7,17,31,0.06)] transition hover:-translate-y-1 hover:border-cyan-200 hover:shadow-[0_24px_65px_rgba(7,17,31,0.10)]"
             >
-              <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#00C2E8] via-[#007C91] to-[#FF6A00] opacity-70 transition group-hover:opacity-100" />
+              <div className="absolute inset-x-0 top-0 z-10 h-1 bg-gradient-to-r from-[#00C2E8] via-[#007C91] to-[#FF6A00] opacity-70 transition group-hover:opacity-100" />
 
-              <div className={`flex h-12 w-12 items-center justify-center rounded-2xl ${industry.tone}`}>
-                <IndustryIcon type={industry.type} />
-              </div>
+              <Link
+                href={industry.href}
+                tabIndex={-1}
+                className="relative block aspect-[4/3] overflow-hidden bg-slate-100"
+              >
+                <Image
+                  src={industry.image}
+                  alt={industry.alt}
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
+                  className="object-cover transition duration-500 group-hover:scale-[1.03]"
+                />
+              </Link>
 
-              <h3 className="mt-5 text-xl font-black text-[#07111F]">
+              <div className="p-6">
+              <h3 className="text-xl font-black text-[#07111F]">
                 <Link href={industry.href} className="transition hover:text-[#C94F00]">
                   {industry.title}
                 </Link>
@@ -196,6 +143,7 @@ export default function IndustryBuyerSection() {
               >
                 View {industry.title.toLowerCase()} <span aria-hidden="true">→</span>
               </Link>
+              </div>
             </article>
           ))}
         </div>

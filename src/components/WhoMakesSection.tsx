@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function WhoMakesSection() {
   return (
-    <section className="bg-[#07111F] px-4 py-14 text-white sm:px-6 md:py-16 lg:px-8">
+    <section className="bg-[#07111F] px-4 py-10 text-white sm:px-6 md:py-12 lg:px-8">
       <div className="mx-auto max-w-4xl text-center">
         <h2 className="text-3xl font-black tracking-tight sm:text-4xl">
           Who Makes Your Custom Boxes
