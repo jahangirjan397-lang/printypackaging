@@ -7,6 +7,7 @@ import {
   formatBlogDate,
   getBlogPostBySlug,
   getRelatedPosts,
+  latestDate,
 } from "@/data/blogs";
 import { getBlogVisual } from "@/data/blogVisuals";
 import { products } from "@/data/products";
@@ -265,15 +266,11 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 <span>•</span>
                 <span>{post.readTime}</span>
                 <span>•</span>
-                <time dateTime={post.publishedAt}>{formatBlogDate(post.publishedAt)}</time>
-                {updatedAt && (
-                  <>
-                    <span>•</span>
-                    <span>
-                      Updated <time dateTime={updatedAt}>{formatBlogDate(updatedAt)}</time>
-                    </span>
-                  </>
-                )}
+                {/* One date only: the latest one. The schema keeps both. */}
+                <span>
+                  {updatedAt ? "Updated " : ""}
+                  <time dateTime={latestDate(post)}>{formatBlogDate(latestDate(post))}</time>
+                </span>
               </div>
 
               <div className="mt-9 flex flex-col gap-4 sm:flex-row">

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { blogPosts, formatBlogDate, getBlogTopics } from "@/data/blogs";
+import { blogPosts, formatBlogDate, latestDate, getBlogTopics } from "@/data/blogs";
 import { getBlogVisual, toBlogCards } from "@/data/blogVisuals";
 import BlogGrid from "@/components/BlogGrid";
 import BlogPackagingLinks from "@/components/BlogPackagingLinks";
@@ -146,7 +146,7 @@ export default function BlogPage() {
               <div className="mt-6 flex flex-wrap gap-3 text-sm font-bold text-slate-500">
                 <span>{featuredPost.readTime}</span>
                 <span>•</span>
-                <span>{formatBlogDate(featuredPost.publishedAt)}</span>
+                <span>{formatBlogDate(latestDate(featuredPost))}</span>
               </div>
 
               <span className="mt-8 inline-flex self-start rounded-full bg-[#FF6A00] px-6 py-3 text-sm font-black text-[#07111F] transition group-hover:bg-[#007C91] hover:text-white">

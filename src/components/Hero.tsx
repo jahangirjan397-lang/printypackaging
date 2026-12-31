@@ -13,7 +13,29 @@ const heroStats = [
   { value: "Free", label: "Dieline and digital proof on every order" },
 ];
 
-const heroSlides = [
+type HeroSlide = {
+  eyebrow: string;
+  title: string;
+  description: string;
+  image: string;
+  href: string;
+  // Button text and image alt; default to "View <eyebrow>" and a product alt
+  cta?: string;
+  alt?: string;
+};
+
+// First slide while the New Year season is on (dates in app/page.tsx)
+const newYearSlide: HeroSlide = {
+  eyebrow: "Happy New Year",
+  title: "New Year, New Packaging",
+  description: "Start 2027 with boxes that carry your logo.",
+  image: "/images/home/new-year-2027-photo.webp",
+  href: "/#quote",
+  cta: "Get My Free Quote",
+  alt: "Happy New Year 2027 from Printy Packaging: gold numbers behind two printed Printy mailer boxes, one open, with gold confetti",
+};
+
+const productSlides: HeroSlide[] = [
   {
     eyebrow: "Rigid Boxes",
     title: "Rigid Boxes for Products Worth Showing Off",
@@ -119,11 +141,13 @@ function splitTitle(title: string) {
 function markLoaded(loaded: boolean[], index: number) {
   const next = [...loaded];
   next[index] = true;
-  next[(index + 1) % heroSlides.length] = true;
+  next[(index + 1) % loaded.length] = true;
   return next;
 }
 
-export default function Hero() {
+export default function Hero({ newYear = false }: { newYear?: boolean }) {
+  const heroSlides = newYear ? [newYearSlide, ...productSlides] : productSlides;
+  const slideCount = heroSlides.length;
   const [slider, setSlider] = useState(() => ({
     active: 0,
     loaded: markLoaded(
@@ -136,7 +160,7 @@ export default function Hero() {
   const titleLines = splitTitle(activeSlide.title);
 
   function showSlide(index: number) {
-    const target = (index + heroSlides.length) % heroSlides.length;
+    const target = (index + slideCount) % slideCount;
     setSlider((current) => ({
       active: target,
       loaded: markLoaded(current.loaded, target),
@@ -150,13 +174,13 @@ export default function Hero() {
 
     const timer = window.setInterval(() => {
       setSlider((current) => {
-        const target = (current.active + 1) % heroSlides.length;
+        const target = (current.active + 1) % slideCount;
         return { active: target, loaded: markLoaded(current.loaded, target) };
       });
     }, reduced ? 7000 : 4500);
 
     return () => window.clearInterval(timer);
-  }, [slider.active]);
+  }, [slider.active, slideCount]);
 
   // Swipe left or right on the screen to change slides on touch devices
   const touchStart = useRef<{ x: number; y: number } | null>(null);
@@ -190,7 +214,7 @@ export default function Hero() {
           src={slide.image}
           alt={
             index === activeIndex
-              ? `${slide.eyebrow} custom packaging by Printy Packaging`
+              ? (slide.alt ?? `${slide.eyebrow} custom packaging by Printy Packaging`)
               : ""
           }
           aria-hidden={index !== activeIndex}
@@ -314,7 +338,7 @@ export default function Hero() {
               {activeSlide.href ? (
                 <Link
                   href={activeSlide.href}
-                  aria-label={`Open ${activeSlide.eyebrow} page`}
+                  aria-label={activeSlide.cta ?? `Open ${activeSlide.eyebrow} page`}
                   className="block"
                 >
                   {imageArea}
@@ -410,7 +434,7 @@ export default function Hero() {
                     href={activeSlide.href}
                     className="inline-flex h-8 items-center rounded-full border border-transparent bg-[#FF6A00] px-5 text-xs font-black text-[#07111F] shadow-lg transition hover:bg-[#007C91] hover:text-white"
                   >
-                    View {activeSlide.eyebrow}
+                    {activeSlide.cta ?? `View ${activeSlide.eyebrow}`}
                   </Link>
                 ) : (
                   <span className="inline-flex h-8 items-center rounded-full border border-white/15 bg-white/10 px-5 text-xs font-black text-white">

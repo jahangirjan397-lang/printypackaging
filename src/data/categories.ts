@@ -63,6 +63,7 @@ export const categories: Category[] = [
       "perfume-boxes",
       "jewelry-boxes",
       "drawer-boxes",
+      "round-boxes",
     ],
     benefits: [
       "Premium presentation for high-value products",
@@ -184,6 +185,7 @@ export const categories: Category[] = [
       "vape-boxes",
       "pre-roll-boxes",
       "hemp-boxes",
+      "tube-packaging",
     ],
     benefits: [
       "Better shelf presentation for product brands",
@@ -233,6 +235,7 @@ export const categories: Category[] = [
       "soap-boxes",
       "folding-cartons",
       "labels-stickers",
+      "tube-packaging",
     ],
     benefits: [
       "Premium packaging for beauty and skincare brands",
@@ -515,6 +518,7 @@ export const categories: Category[] = [
       "paper-bags",
       "greeting-cards",
       "wrapping-paper",
+      "round-boxes",
     ],
     benefits: [
       "Magnetic and ribbon closures for a memorable unboxing",

@@ -88,6 +88,11 @@ function toPost(file: BlogFile): BlogPost {
   };
 }
 
+// The date readers see: when the content was last published or rewritten
+export function latestDate(post: Pick<BlogPost, "publishedAt" | "updatedAt">) {
+  return post.updatedAt && post.updatedAt > post.publishedAt ? post.updatedAt : post.publishedAt;
+}
+
 function loadBlogPosts(): BlogPost[] {
   return fs
     .readdirSync(blogDirectory)
@@ -100,10 +105,11 @@ function loadBlogPosts(): BlogPost[] {
     )
     .filter((file) => !file.draft)
     .map(toPost)
-    // Newest first; posts from the same day stay in title order
+    // Newest first (a rewritten post counts as new); posts from the same day
+    // stay in title order
     .sort(
       (a, b) =>
-        b.publishedAt.localeCompare(a.publishedAt) ||
+        latestDate(b).localeCompare(latestDate(a)) ||
         a.title.localeCompare(b.title),
     );
 }

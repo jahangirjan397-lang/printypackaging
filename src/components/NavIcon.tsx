@@ -37,6 +37,20 @@ const icons: Record<string, ReactNode> = {
       <path d="M26 25H38" />
     </>
   ),
+  "round-boxes": (
+    <>
+      <path d="M6 22C6 10 58 10 58 22C58 34 6 34 6 22Z" />
+      <path d="M6 22V31C6 43 58 43 58 31V22" />
+      <path d="M10 37V48C10 58 54 58 54 48V37" />
+    </>
+  ),
+  "tube-packaging": (
+    <>
+      <path d="M18 12C18 5 46 5 46 12C46 19 18 19 18 12Z" />
+      <path d="M18 12V24C18 31 46 31 46 24V12" />
+      <path d="M20 28V54C20 60 44 60 44 54V28" />
+    </>
+  ),
   "two-piece-rigid-boxes": (
     <>
       <path d="M8 10H56V20H8Z" />

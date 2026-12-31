@@ -1,4 +1,4 @@
-import { blogPosts, formatBlogDate, type BlogPost } from "./blogs";
+import { blogPosts, formatBlogDate, latestDate, type BlogPost } from "./blogs";
 
 // Each post's cover image is set in /admin (the "Cover image" field)
 export const blogVisuals: Record<string, { src: string; alt: string }> =
@@ -25,7 +25,7 @@ export function toBlogCards(posts: BlogPost[]) {
     excerpt: post.excerpt,
     category: post.category,
     readTime: post.readTime,
-    date: formatBlogDate(post.publishedAt),
+    date: formatBlogDate(latestDate(post)),
     image: getBlogVisual(post.slug),
   }));
 }

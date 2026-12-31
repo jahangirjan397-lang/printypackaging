@@ -1,5 +1,5 @@
 import { businessPromises } from "./businessInfo";
-import { industryBoxGuides } from "./industryBoxGuides";
+import { industryBoxGuides, roundBoxGuides } from "./industryBoxGuides";
 import { flexibleAndTobaccoGuides } from "./flexibleAndTobaccoGuides";
 
 // Order promises come from /admin -> Business Info, so every style page
@@ -1061,7 +1061,7 @@ const boxStyleGuides: StyleGuide[] = [
   },
 ];
 
-export const styleGuides: StyleGuide[] = [...boxStyleGuides, ...industryBoxGuides, ...flexibleAndTobaccoGuides];
+export const styleGuides: StyleGuide[] = [...boxStyleGuides, ...industryBoxGuides, ...flexibleAndTobaccoGuides, ...roundBoxGuides];
 
 export function getStyleGuide(slug: string) {
   return styleGuides.find((guide) => guide.slug === slug);

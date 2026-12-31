@@ -47,11 +47,21 @@ export const metadata: Metadata = {
   },
 };
 
+// Rebuild the page at most once an hour, so the New Year slide comes and goes
+// on its own dates without a deploy
+export const revalidate = 3600;
+
+// The picture says 2027, so a new one is needed for the next New Year
+function isNewYearSeason() {
+  const now = Date.now();
+  return now >= Date.parse("2026-12-26T00:00:00Z") && now < Date.parse("2027-01-16T00:00:00Z");
+}
+
 export default function Home() {
   return (
     <>
       <Header />
-      <Hero />
+      <Hero newYear={isNewYearSeason()} />
       <BrandTypesStrip />
       <StatsBar />
       <FeaturedProducts />

@@ -39,9 +39,8 @@ const productAs = (name: string, slug: string, icon: string): NavItem => ({
 
 // Menu from the SEO team's PDFs (owner 2026-12-30): dropdowns show category
 // names only, in the PDF's order; the products sit inside each category page.
-// Left out because Printy does not make them, or the owner has not confirmed
-// them yet: tins, poly bags, cosmetic jars, tote bags, round boxes, spouted
-// pouches and tube packaging.
+// Left out because Printy does not make them: tins, poly bags, cosmetic jars,
+// tote bags and spouted pouches.
 export const navMenus: NavMenu[] = [
   {
     title: "Boxes by Industry",
@@ -124,7 +123,9 @@ export const navMenus: NavMenu[] = [
       product("Custom Paper Bags", "paper-bags"),
       product("Labels & Stickers", "labels-stickers"),
       productAs("Favor Boxes", "favor-boxes", "pillow-boxes"),
+      product("Round Boxes", "round-boxes"),
       productAs("Stand-Up Pouches", "stand-up-pouches", "paper-bags"),
+      product("Tube Packaging", "tube-packaging"),
       productAs("Wrapping Paper", "wrapping-paper", "butter-paper"),
     ],
   },
