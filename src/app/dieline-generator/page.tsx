@@ -109,7 +109,8 @@ export default function DielineGeneratorPage() {
       </section>
 
       <section className="mx-auto max-w-7xl px-3 pb-14 sm:px-6 lg:px-8">
-        <Suspense fallback={<div className="min-h-[30rem] rounded-2xl border border-slate-300 bg-white p-8 font-bold text-slate-500">Loading the dieline generator…</div>}>
+        {/* The loading box is as tall as the tool (per screen width), so nothing below jumps (CLS) */}
+        <Suspense fallback={<div className="min-h-[3580px] rounded-2xl sm:min-h-[3300px] md:min-h-[3250px] lg:min-h-[2140px] border border-slate-300 bg-white p-8 font-bold text-slate-500">Loading the dieline generator…</div>}>
           <DielineGenerator />
         </Suspense>
         <DielineReviews />

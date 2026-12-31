@@ -60,7 +60,8 @@ export default function BoxSizesPage() {
           <li>✓ Price for your size {businessPromises.quoteResponse}</li>
         </ul>
         <div id="picker" className="mt-6 scroll-mt-28">
-          <Suspense fallback={<div className="min-h-[24rem] rounded-2xl border border-slate-200 bg-white p-6 font-bold text-slate-500">Loading box sizes…</div>}>
+          {/* As tall as the picker, so nothing below jumps (CLS) */}
+          <Suspense fallback={<div className="min-h-[1260px] rounded-2xl sm:min-h-[1430px] lg:min-h-[700px] border border-slate-200 bg-white p-6 font-bold text-slate-500">Loading box sizes…</div>}>
             <BoxSizePicker />
           </Suspense>
         </div>
