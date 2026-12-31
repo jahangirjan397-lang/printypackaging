@@ -348,7 +348,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             </div>
           </aside>
 
-          <article className="rounded-[2rem] border border-slate-200 bg-slate-50 p-7 sm:p-10">
+          <article className="min-w-0 rounded-[2rem] border border-slate-200 bg-slate-50 p-7 sm:p-10">
             <div className="mb-10 border-b border-slate-200 pb-6">
               <ShareButtons
                 url={`${siteUrl}/blog/${post.slug}`}
