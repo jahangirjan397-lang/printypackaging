@@ -132,6 +132,13 @@ export default function BoxSizesPage() {
             </div>
           ))}
         </div>
+        <p className="mt-6 text-slate-700">
+          Shipping online orders? See which size fits which product and what couriers bill in our{" "}
+          <Link href="/blog/mailer-box-size-chart" prefetch={false} className="font-black text-[#007C91] underline underline-offset-4 hover:text-[#FF6A00]">
+            standard mailer box sizes guide
+          </Link>
+          .
+        </p>
         <div className="mt-8 flex flex-col items-start justify-between gap-4 rounded-2xl bg-[#07111F] p-6 text-white sm:flex-row sm:items-center">
           <div>
             <p className="text-lg font-black">Not sure which size or style?</p>

@@ -1,9 +1,9 @@
 {
-  "title": "Mailer Box Sizes: A Simple Size Chart for Online Stores",
+  "title": "Standard Mailer Box Sizes: Size Chart in Inches and CM",
   "slug": "mailer-box-size-chart",
   "publishedAt": "2026-10-07",
-  "seoTitle": "Mailer Box Sizes: Size Chart and How to Measure",
-  "metaDescription": "Standard mailer box sizes in inches and cm, which size fits which product, how to measure, and how box size changes your shipping cost.",
+  "seoTitle": "Standard Mailer Box Sizes: Chart in Inches & CM (21 Sizes)",
+  "metaDescription": "Mailer box size chart with 21 common sizes in inches and cm, from 4 x 4 x 2 to 16 x 12 x 6, what fits in each, and the DIM weight couriers bill.",
   "category": "Ecommerce",
   "readTime": "5 min read",
   "relatedProducts": [
@@ -12,73 +12,100 @@
     "shipping-boxes",
     "subscription-boxes"
   ],
-  "excerpt": "Pick the wrong mailer size and you pay for it on every order. Use this chart to match your product to a box, measure it the right way and keep shipping costs down.",
+  "excerpt": "There is no official standard, but these 21 mailer box sizes cover most online stores. The chart shows each size in inches and cm, what fits inside and the dimensional weight, so you can pick the right box the first time.",
   "coverImage": "/images/products/shipping-boxes/shipping-boxes-1-brand.webp",
   "coverAlt": "Corrugated mailer and shipping boxes in different sizes laid out side by side",
   "keywords": [
+    "standard mailer box sizes",
     "mailer box sizes",
+    "mailer box size",
+    "mailer box dimensions",
+    "corrugated mailer box dimensions",
     "mailer box size chart",
-    "standard mailer box dimensions",
-    "custom mailer box size",
-    "shipping box size guide",
-    "what size mailer box do I need"
+    "mailing box sizes",
+    "shipping box size chart"
   ],
   "keyTakeaways": [
-    "Always give the inside size, in the order length x width x height.",
-    "Add about 5-10 mm (1/4 inch) on each side for the product plus tissue or insert.",
-    "Couriers charge by dimensional weight, so a box that is too big costs extra on every shipment.",
-    "Two or three sizes usually cover a whole online store."
+    "Common mailer box sizes are 6 x 4 x 2, 8 x 6 x 2, 9 x 6 x 3, 10 x 8 x 4 and 12 x 9 x 4 inches.",
+    "Mailer sizes are inside dimensions: length x width x height.",
+    "Leave about 1/4 inch (6 mm) of room on each side of the product.",
+    "Box size, not only weight, decides what many couriers charge."
   ],
   "sections": [
     {
-      "heading": "Why the size matters more than the print",
-      "body": "Most brands spend weeks on the artwork and five minutes on the size. It should be closer to the other way round. The size decides how much board you pay for, how much void fill you need, whether the product rattles in transit and, most of all, what the courier charges you.\n\nA box that is just 2 cm too big in each direction can push a parcel into a higher shipping band. You pay that difference on every order, for as long as you use the box. Getting the size right once is one of the easiest savings an online store can make."
+      "heading": "What are the standard mailer box sizes?",
+      "body": "The most common mailer box sizes are 6 x 4 x 2, 8 x 6 x 2, 9 x 6 x 3, 10 x 8 x 4 and 12 x 9 x 4 inches. If you want one box for a mix of products, start with 10 x 8 x 4 inches (25.4 x 20.3 x 10.2 cm).\n\nThere is no official standard, so sizes differ a little from one supplier to the next. The numbers are inside dimensions, always in the order length x width x height."
     },
     {
-      "heading": "Mailer box size chart",
-      "body": "These inside sizes cover most of the orders we see. They are a starting point, not a rule: a custom size costs the same to make as a standard one, so always size the box to your product.",
-      "tableCaption": "Common mailer box inside sizes and what they fit",
-      "table": "Inside size (inches) | Inside size (cm) | Good for\n4 x 4 x 2 | 10 x 10 x 5 | Jewellery, lip balm, small accessories\n6 x 4 x 2 | 15 x 10 x 5 | Skincare minis, phone accessories, socks\n8 x 6 x 3 | 20 x 15 x 7.5 | Candles, single cosmetics, small gifts\n9 x 6 x 3 | 23 x 15 x 7.5 | Two or three cosmetics, a mug, small bundles\n10 x 8 x 4 | 25 x 20 x 10 | T-shirts, gift sets, subscription boxes\n12 x 9 x 4 | 30 x 23 x 10 | Hoodies, folded clothing, kits\n14 x 10 x 4 | 35 x 25 x 10 | Larger apparel, multi-item orders\n16 x 12 x 6 | 40 x 30 x 15 | Shoes, bulky items, large bundles"
+      "heading": "Mailer box size chart (inches and cm)",
+      "body": "Click a size to see its exact dieline and download it free. The last column is the dimensional (DIM) weight, which we explain below.",
+      "tableCaption": "Mailer box size chart with inside dimensions, uses and dimensional weight",
+      "table": "Inside size (inches) | Inside size (cm) | Good for | DIM weight\n4 x 4 x 2 | 10.2 x 10.2 x 5.1 | Lip balm, rings, small accessories | 1 lb\n[6 x 4 x 2](/box-sizes?size=mailer-box-6x4x2-in#picker) | 15.2 x 10.2 x 5.1 | Jewelry, phone accessories, skincare minis | 1 lb\n[6 x 6 x 2](/box-sizes?size=mailer-box-6x6x2-in#picker) | 15.2 x 15.2 x 5.1 | Coasters, small cosmetics sets | 1 lb\n[7 x 5 x 2](/box-sizes?size=mailer-box-7x5x2-in#picker) | 17.8 x 12.7 x 5.1 | Socks, notebooks, beauty samples | 1 lb\n[8 x 6 x 2](/box-sizes?size=mailer-box-8x6x2-in#picker) | 20.3 x 15.2 x 5.1 | One folded T-shirt, planners, flat gift sets | 1 lb\n[8 x 6 x 4](/box-sizes?size=mailer-box-8x6x4-in#picker) | 20.3 x 15.2 x 10.2 | Two candles, a mug, skincare kits | 2 lb\n[8 x 8 x 3](/box-sizes?size=mailer-box-8x8x3-in#picker) | 20.3 x 20.3 x 7.6 | Candles, baked goods, gift sets | 2 lb\n[9 x 6 x 3](/box-sizes?size=mailer-box-9x6x3-in#picker) | 22.9 x 15.2 x 7.6 | T-shirts, skincare sets, small subscription boxes | 2 lb\n[9 x 6 x 4](/box-sizes?size=mailer-box-9x6x4-in#picker) | 22.9 x 15.2 x 10.2 | Kids' shoes, coffee bags, bottle sets | 2 lb\n[10 x 8 x 2](/box-sizes?size=mailer-box-10x8x2-in#picker) | 25.4 x 20.3 x 5.1 | Shirts, books, art prints | 2 lb\n[10 x 8 x 4](/box-sizes?size=mailer-box-10x8x4-in#picker) | 25.4 x 20.3 x 10.2 | Subscription boxes, gift sets, two or three garments | 3 lb\n[10 x 10 x 4](/box-sizes?size=mailer-box-10x10x4-in#picker) | 25.4 x 25.4 x 10.2 | Candle sets of four, gift hampers | 3 lb\n[11 x 8 x 2](/box-sizes?size=mailer-box-11x8x2-in#picker) | 27.9 x 20.3 x 5.1 | Tablets, hardback books, flat clothing | 2 lb\n[12 x 9 x 3](/box-sizes?size=mailer-box-12x9x3-in#picker) | 30.5 x 22.9 x 7.6 | Letter or A4 documents, knitwear, large books | 3 lb\n[12 x 9 x 4](/box-sizes?size=mailer-box-12x9x4-in#picker) | 30.5 x 22.9 x 10.2 | Hoodies, boxed sets | 4 lb\n[12 x 10 x 4](/box-sizes?size=mailer-box-12x10x4-in#picker) | 30.5 x 25.4 x 10.2 | Bulky clothing, multi-item kits | 4 lb\n[12 x 12 x 4](/box-sizes?size=mailer-box-12x12x4-in#picker) | 30.5 x 30.5 x 10.2 | Large gift sets, home decor | 5 lb\n[13 x 10 x 3](/box-sizes?size=mailer-box-13x10x3-in#picker) | 33 x 25.4 x 7.6 | 13-inch laptop in a sleeve, clothing bundles | 3 lb\n13 x 8 x 5 | 33 x 20.3 x 12.7 | One pair of adult shoes in many sizes | 4 lb\n[14 x 10 x 4](/box-sizes?size=mailer-box-14x10x4-in#picker) | 35.6 x 25.4 x 10.2 | Coats, baby gift sets, home textiles | 5 lb\n16 x 12 x 6 | 40.6 x 30.5 x 15.2 | Large bundles, blankets, bulky items | 9 lb"
     },
     {
-      "heading": "How to measure your product the right way",
-      "body": "Measure the product the way it will sit in the box: wrapped in its tissue, inside its pouch or sitting in its insert. Then write the size in this order:\n\nLength: the longer side of the opening when the lid is up.\n\nWidth: the shorter side of the opening.\n\nHeight (depth): from the floor of the box to the underside of the closed lid.\n\nAdd about 5 to 10 mm (roughly 1/4 inch) to each measurement so the product slides in without forcing it and without rattling. Soft items such as clothing need less room; rigid items such as jars need a little more, or an insert.\n\nAlways send the inside size and say so. The outside of a mailer is a few millimetres bigger because of the board thickness, and mixing the two up is the most common sizing mistake."
+      "heading": "Small, medium and large mailer boxes",
+      "body": "Small mailers, up to about 8 x 6 x 2 inches, suit one light item such as jewelry, skincare or a folded T-shirt.\n\nMedium mailers, from about 8 x 6 x 4 to 11 x 8 x 2 inches, are the everyday size for online stores and subscription boxes.\n\nLarge mailers, 12 inches and longer, are for hoodies, shoes and bundles. Above about 16 x 12 x 6 inches, a taped [corrugated shipping box](/ecommerce-packaging/shipping-boxes) is usually cheaper and stronger."
     },
     {
-      "heading": "Box size and your shipping bill",
-      "body": "UPS, FedEx and many other couriers charge for whichever is greater: the real weight or the dimensional weight. Dimensional weight is worked out from the box size. For US shipments in inches and pounds, the common formula is length x width x height divided by 139.\n\nHere is what that means for a light product such as a T-shirt that weighs under 1 lb:",
+      "heading": "Mailer box sizes by product",
+      "body": "A starting size for the products online stores ship most. Check it against your own product before you order.",
+      "tableCaption": "Recommended mailer box size by product",
+      "table": "Product | Mailer size (inches) | Tip\nOne T-shirt | 8 x 6 x 2 or 9 x 6 x 3 | Fold it the same way every time\nHoodie or two garments | 12 x 9 x 4 | Soft items need little extra room\nSkincare set | 8 x 6 x 4 or 9 x 6 x 3 | Add an insert so bottles do not knock\nSingle jar candle | 6 x 6 x 4 (custom) | Hold glass with a corrugated insert\nTwo candles | 8 x 6 x 4 | Use a divider between the jars\nBook | 10 x 8 x 2 | Keep the corners tight so it cannot slide\nShoes | 13 x 8 x 5 | Measure your own shoe box first\nSubscription box | 10 x 8 x 4 | Fits a mix of items and still looks full"
+    },
+    {
+      "heading": "How to measure a mailer box",
+      "body": "Measure the product the way it will sit in the box: wrapped in tissue, in its pouch or in its insert. Then write the size in this order:\n\nLength: the longer side of the opening when the lid is up.\n\nWidth: the shorter side of the opening.\n\nHeight (depth): from the floor of the box to the underside of the closed lid.\n\nLeave about 1/4 inch (6 mm) on each side. That means adding about 1/2 inch to the length and to the width, and about 1/4 inch to the height."
+    },
+    {
+      "heading": "A worked example",
+      "subSection": true,
+      "body": "Picture a gift set that measures 8.5 x 5.5 x 2.5 inches with its tissue.\n\nLength: 8.5 + 0.5 = 9 inches.\n\nWidth: 5.5 + 0.5 = 6 inches.\n\nHeight: 2.5 + 0.25 = 2.75 inches, so round up to 3.\n\nThe answer is a 9 x 6 x 3 inch mailer. To check your own size, type it into our free [dieline generator](/dieline-generator) and you get the exact template."
+    },
+    {
+      "heading": "Inside or outside dimensions?",
+      "subSection": true,
+      "body": "Give the inside size to your box supplier and the outside size to your courier. The outside is a little bigger because of the board: E-flute is about 1.5 mm thick and B-flute about 3 mm, and some walls of a mailer are folded double. Mixing the two up is an easy mistake and an expensive one."
+    },
+    {
+      "heading": "How mailer box size changes your shipping cost",
+      "body": "UPS and FedEx charge for whichever is greater: the real weight or the dimensional weight. For US shipments at most account rates, the formula is length x width x height in inches, divided by 139, rounded up to the next pound. Since July 12, 2026 USPS uses 139 too, but only for parcels over 1 cubic foot, which is larger than any mailer in the chart above.\n\nHere is what that means for a light parcel that weighs under 1 lb. Couriers measure the outside of the box, so your real figure can be slightly higher.",
       "tableCaption": "How box size changes the billed weight for a light parcel",
-      "table": "Box (inches) | Volume (cubic inches) | Dimensional weight | Billed as\n10 x 8 x 4 | 320 | 2.3 lb | 3 lb\n12 x 9 x 4 | 432 | 3.1 lb | 4 lb\n14 x 10 x 4 | 560 | 4.0 lb | 4 lb\n16 x 12 x 6 | 1,152 | 8.3 lb | 9 lb"
-    },
-    {
-      "heading": "Pick a size by product type",
-      "body": "If you are not sure where to start, these are the sizes we most often recommend for each kind of store.\n\nClothing: 10 x 8 x 4 for a single tee, 12 x 9 x 4 for hoodies or two items. Fold the garment the same way every time so the box always fits.\n\nCosmetics and skincare: 6 x 4 x 2 for one product, 8 x 6 x 3 or 9 x 6 x 3 for a set, with an insert so bottles do not move.\n\nCandles: 8 x 6 x 3 for a single jar candle, with a corrugated insert. Glass needs to be held, not just packed in.\n\nSubscription boxes: 10 x 8 x 4 is the most popular size because it fits a mix of items and still looks generous when opened."
+      "table": "Box (inches) | Volume (cubic inches) | Divided by 139 | Billed as\n10 x 8 x 4 | 320 | 2.30 lb | 3 lb\n12 x 9 x 4 | 432 | 3.11 lb | 4 lb\n14 x 10 x 4 | 560 | 4.03 lb | 5 lb\n16 x 12 x 6 | 1,152 | 8.29 lb | 9 lb"
     },
     {
       "heading": "How many sizes should you order?",
       "body": "One box for everything sounds simple, but it usually means most orders ship in a box that is too big. Ten sizes is the opposite problem: small runs of each, higher prices per box and a packing table full of stock.\n\nFor most stores, two or three sizes is the sweet spot. Sort your last few hundred orders by what was inside, find the two or three most common groupings, and size a box for each. Use the same artwork on all of them so they still look like one brand."
     },
     {
-      "heading": "Get the size checked before you order",
-      "body": "Send us your product size and weight, or just a photo of it next to a ruler, and how you ship. We will suggest the inside size and board, and reply with a price and a free dieline, usually within 10-15 minutes.\n\nThere is no minimum order on custom mailer boxes, so you can test a size with real orders before committing to a bigger run. Your boxes arrive within 10–15 days of approving the proof."
+      "heading": "Get your mailer size checked before you order",
+      "body": "Send us your product size and weight, or a photo of it next to a ruler. We will suggest the inside size and board, and reply with a price and a free dieline within 10-15 minutes.\n\nThere is no minimum order on [custom mailer boxes](/ecommerce-packaging/mailer-boxes), so you can test a size with real orders first. Your boxes arrive within 10–15 days of approving the proof."
     }
   ],
   "faqs": [
     {
       "question": "What is the most common mailer box size?",
-      "answer": "10 x 8 x 4 inches (25 x 20 x 10 cm) is one of the most popular, because it fits a T-shirt, a gift set or a mixed subscription box. Smaller stores often add a 6 x 4 x 2 or 8 x 6 x 3 for single items."
+      "answer": "10 x 8 x 4 inches (25.4 x 20.3 x 10.2 cm) is one of the most popular, because it fits a gift set, a few garments or a mixed subscription box. For single items, 6 x 4 x 2 and 8 x 6 x 2 are common."
     },
     {
-      "question": "Do I give inside or outside dimensions for a mailer box?",
+      "question": "What size mailer box do I need for a T-shirt?",
+      "answer": "8 x 6 x 2 inches works for one tightly folded T-shirt, and 9 x 6 x 3 inches gives room for tissue and a card. For two or three shirts, use 10 x 8 x 4 inches."
+    },
+    {
+      "question": "Are mailer box sizes inside or outside dimensions?",
       "answer": "Inside dimensions, in the order length x width x height. The outside is a few millimetres larger because of the board thickness."
     },
     {
       "question": "How much space should I leave around the product?",
-      "answer": "About 5 to 10 mm (roughly 1/4 inch) on each side once the product is in its tissue, pouch or insert. Fragile items such as glass are better held by an insert than by extra space."
+      "answer": "About 1/4 inch (6 mm) on each side once the product is in its tissue, pouch or insert. Hold fragile items such as glass with an insert instead of extra space."
     },
     {
       "question": "Does a custom mailer size cost more than a standard size?",
-      "answer": "Usually not. The price depends mostly on the amount of board, the printing and the quantity, so a custom size that fits your product closely is often cheaper overall than a standard size that is too big."
+      "answer": "Usually not by much. The price depends mostly on the amount of board, the printing and the quantity. A custom size that fits closely can cost less overall than a standard size that is too big."
+    },
+    {
+      "question": "What is the smallest mailer box you can order?",
+      "answer": "About 4 x 4 x 2 inches is the smallest size most stores use. Courier labels are often 4 x 6 inches, so a box smaller than 6 x 4 may need its label folded around an edge."
     }
-  ]
+  ],
+  "updatedAt": "2027-01-02"
 }
