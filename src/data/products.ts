@@ -1,6 +1,7 @@
 import { printCategory, printProducts } from "./printProducts";
 import productImagesContent from "../../content/product-images.json";
 import { styleGuides, type StyleGuide } from "./styleGuides";
+import { coreProductGuides } from "./coreProductGuides";
 
 export type ProductImage = {
   src: string;
@@ -995,8 +996,20 @@ function makeStyleProduct(guide: StyleGuide, index: number): Product {
   };
 }
 
+// Main products with a full buyer guide take their text and FAQs from it
+function withGuide(product: Product): Product {
+  const guide = coreProductGuides.find((item) => item.slug === product.slug);
+  if (!guide) return product;
+  return {
+    ...product,
+    tagline: guide.tagline,
+    description: guide.description,
+    faqs: guide.faqs,
+  };
+}
+
 export const products: Product[] = [
-  ...coreProducts,
+  ...coreProducts.map(withGuide),
   ...styleGuides.map((guide, index) => makeStyleProduct(guide, index)),
   ...printProducts.map((item) =>
     makeProduct(

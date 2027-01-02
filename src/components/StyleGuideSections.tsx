@@ -90,6 +90,46 @@ export default function StyleGuideSections({ guide }: { guide: StyleGuide }) {
             </div>
           </GuideTopic>
 
+          {guide.topics?.map((topic) => (
+            <GuideTopic key={topic.title} title={topic.title}>
+              {topic.text && <p className="mb-4 leading-7 text-slate-600">{topic.text}</p>}
+              {topic.table && (
+                <div className="overflow-x-auto rounded-2xl border border-slate-200">
+                  <table className="w-full min-w-[480px] text-left text-sm">
+                    <caption className="sr-only">{topic.title}</caption>
+                    <thead className="bg-[#07111F] text-xs uppercase tracking-[0.12em] text-white">
+                      <tr>
+                        {topic.table.head.map((cell) => (
+                          <th key={cell} scope="col" className="px-4 py-3 font-black">{cell}</th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {topic.table.rows.map(([first, ...rest]) => (
+                        <tr key={first} className="border-t border-slate-100">
+                          <th scope="row" className="px-4 py-3 font-black">{first}</th>
+                          {rest.map((cell) => (
+                            <td key={cell} className="px-4 py-3 text-slate-600">{cell}</td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+              {topic.points && (
+                <div className="grid gap-3 sm:grid-cols-2">
+                  {topic.points.map((point) => (
+                    <div key={point.title} className="rounded-2xl bg-[#F7FAFC] p-4">
+                      <p className="font-black">{point.title}</p>
+                      <p className="mt-2 text-sm leading-6 text-slate-600">{point.text}</p>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </GuideTopic>
+          ))}
+
           <GuideTopic title={guide.boardsTitle}>
             <p className="mb-4 leading-7 text-slate-600">
               Pick the lightest board that protects your product — it keeps both the box
@@ -179,6 +219,34 @@ export default function StyleGuideSections({ guide }: { guide: StyleGuide }) {
               </div>
             )}
           </GuideTopic>
+
+          {guide.dielines && (
+            <GuideTopic title={`Free dielines for ${lowerName}`}>
+              <p className="mb-4 leading-7 text-slate-600">
+                Download a ready template, or type your own size into the free dieline
+                generator. We also make the exact dieline for your order at no charge.
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {guide.dielines.map((dieline) => (
+                  <Link
+                    key={dieline.slug}
+                    href={`/dielines/${dieline.slug}`}
+                    prefetch={false}
+                    className="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-black transition hover:border-[#FF6A00] hover:text-[#FF6A00]"
+                  >
+                    {dieline.name} dieline
+                  </Link>
+                ))}
+                <Link
+                  href="/dieline-generator"
+                  prefetch={false}
+                  className="rounded-full bg-[#07111F] px-4 py-2 text-sm font-black text-white transition hover:bg-[#007C91]"
+                >
+                  Dieline generator
+                </Link>
+              </div>
+            </GuideTopic>
+          )}
 
           <GuideTopic title="What to send for an accurate quote">
             <p className="mb-4 leading-7 text-slate-600">

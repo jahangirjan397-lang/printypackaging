@@ -1,6 +1,7 @@
 import { businessPromises } from "./businessInfo";
 import { industryBoxGuides, roundBoxGuides } from "./industryBoxGuides";
 import { flexibleAndTobaccoGuides } from "./flexibleAndTobaccoGuides";
+import { coreProductGuides } from "./coreProductGuides";
 
 // Order promises come from /admin -> Business Info, so every style page
 // shows the same delivery time (no minimum order).
@@ -34,6 +35,15 @@ export type StyleGuide = {
   related: string[];
   // Style-specific photos shown first in the gallery (parent photos fill the rest)
   images?: { src: string; alt: string; title: string }[];
+  // Extra topics only this product needs (styles compared, inserts, measuring…)
+  topics?: {
+    title: string;
+    text?: string;
+    table?: { head: string[]; rows: string[][] };
+    points?: { title: string; text: string }[];
+  }[];
+  // Matching free dielines (/dielines/<slug>)
+  dielines?: { slug: string; name: string }[];
 };
 
 const mailerSizes = [
@@ -1064,5 +1074,5 @@ const boxStyleGuides: StyleGuide[] = [
 export const styleGuides: StyleGuide[] = [...boxStyleGuides, ...industryBoxGuides, ...flexibleAndTobaccoGuides, ...roundBoxGuides];
 
 export function getStyleGuide(slug: string) {
-  return styleGuides.find((guide) => guide.slug === slug);
+  return [...styleGuides, ...coreProductGuides].find((guide) => guide.slug === slug);
 }
